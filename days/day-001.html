@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1 — The One Allah Raised Above All Creation · The Messenger</title>
+<meta name="description" content="Day 1 of The Messenger — before the birth, first know who he is: the names and unique honours of Prophet Muhammad, peace be upon him.">
+<style>
+/* Mizan-lean: warm beige, gold-brown accents, serif headings, clean panels. */
+:root{
+  --bg:#f7f2e8; --bg2:#f3ecdc; --panel:#fffdf7; --panel2:#f3ecdc;
+  --ink:#2b2118; --muted:#5d5142; --faint:#6b5d49;
+  --gold:#8a6d1f; --gold-text:#7a5c00; --gold-dim:#a68a3c;
+  --green:#166b2d;
+  --line:#ddd2bd; --chip:#efe6d0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55}
+a{color:var(--gold-text)}
+.ar{font-family:"Traditional Arabic","Amiri","Scheherazade New",serif;
+  font-size:1.25em;direction:rtl}
+
+.research-head{background:var(--bg2);border-bottom:1px solid var(--line);
+  padding:18px 20px 14px}
+.research-head-inner{max-width:860px;margin:0 auto}
+.research-head h1{font-size:1.35rem;margin:0;line-height:1.3;
+  font-family:Georgia,"Times New Roman",serif}
+.meta-line{color:var(--muted);font-size:.9rem;margin:6px 0 8px}
+.meta-line a{color:var(--muted)}
+
+main{max-width:860px;margin:0 auto;padding:8px 20px 40px}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:1.7rem;margin:26px 0 6px}
+h3{font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;margin:26px 0 4px}
+p.lede{color:var(--muted);max-width:820px}
+.intro{font-family:Georgia,"Times New Roman",serif;font-size:1.06rem;line-height:1.6;
+  color:#3d3222;background:var(--panel2);border-left:4px solid var(--gold);
+  border-radius:0 10px 10px 0;padding:16px 20px;margin:22px 0 0}
+.note{color:#8a5a00;font-size:.9rem;font-weight:700}
+.src-note{color:var(--faint);font-size:.88rem;margin-top:14px}
+
+/* tap-through steps */
+.steps{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:20px;margin:18px 0}
+.steps .label{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--gold-text);font-weight:700}
+.steps .step-text{font-family:Georgia,"Times New Roman",serif;font-size:1.12rem;
+  min-height:3.4em;margin:12px 0 16px}
+.dots{display:flex;gap:6px;margin-bottom:14px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--gold)}
+.btn{background:var(--gold);color:#fffdf7;border:none;border-radius:999px;
+  padding:10px 22px;font-size:1rem;cursor:pointer}
+.btn:hover{background:var(--gold-text)}
+.btn.ghost{background:var(--chip);color:var(--muted);border:1px solid var(--line)}
+
+/* names explorer */
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}
+.name-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:0;overflow:hidden;text-align:left;cursor:pointer;font-size:1rem;color:var(--ink)}
+.name-card .nm{display:block;padding:14px 16px;font-family:Georgia,"Times New Roman",serif;
+  font-size:1.15rem;color:var(--gold-text)}
+.name-card .nm .tap{float:right;font-size:.8rem;color:var(--faint)}
+.name-card .meaning{display:none;padding:0 16px 14px;color:var(--muted)}
+.name-card.open .meaning{display:block}
+.name-card.open{border-color:var(--gold-dim)}
+
+/* honours list */
+.honours{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:8px 20px;margin:16px 0}
+.honours li{margin:12px 0}
+.honours li::marker{color:var(--gold-text)}
+
+/* verse cards */
+.verse-card{background:var(--panel2);border-left:4px solid var(--gold);
+  border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0}
+.verse-card .ar{font-size:1.5rem;line-height:1.9;display:block;margin-bottom:8px}
+.verse-card .en{font-family:Georgia,"Times New Roman",serif;font-size:1.05rem}
+.verse-card .ref{color:var(--muted);font-size:.88rem;margin-top:6px}
+
+/* quiz */
+.quiz{margin-top:18px}
+.quiz .q{font-weight:700;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:var(--panel);
+  border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin-bottom:8px;
+  font-size:1rem;color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--gold-dim)}
+.opt.correct{border-color:var(--green);background:#e6f0e6}
+.opt.wrong{border-color:#b3261e;background:#fdecea}
+.opt:disabled{cursor:default;opacity:.85}
+.feedback{margin-top:10px;font-weight:700;display:none}
+.feedback.show{display:block}
+.feedback.good{color:var(--green)}
+.feedback.bad{color:#b3261e}
+.done-note{display:none;background:#e6f0e6;border:1px solid var(--green);
+  border-radius:10px;padding:12px 16px;margin-top:14px;color:var(--ink)}
+.done-note.show{display:block}
+
+.day-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:20px;margin:18px 0}
+.day-card h3{margin-top:0}
+.day-card .label{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--gold-text);font-weight:700}
+
+footer{max-width:860px;margin:0 auto;padding:0 20px 40px;color:var(--faint);font-size:.85rem}
+footer a{color:var(--faint)}
+</style>
+</head>
+<body>
+<header class="research-head">
+  <div class="research-head-inner">
+    <h1>Day 1 — The One Allah Raised Above All Creation</h1>
+    <p class="meta-line">Section 1: Before the Light · Days 1–30 · <a href="../index.html">← Back to The Messenger</a></p>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    Before we hear about his birth, his childhood, or his battles, we begin with a question: who is he? To know his life, first know his rank.
+  </div>
+
+  <section>
+    <h2>First, know who he is</h2>
+    <div class="steps" id="steps">
+      <div class="label">Tap through · <span id="stepCount">Step 1 of 4</span></div>
+      <div class="step-text" id="stepText"></div>
+      <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <button class="btn" id="nextStep" type="button">Next →</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>His names</h2>
+    <p class="lede">He told us his own names. Tap each name to see what it means.</p>
+    <p class="lede">“I have five names.” — Sahih al-Bukhari 3532</p>
+    <div class="names" id="names">
+      <button class="name-card" type="button"><span class="nm">Muhammad <span class="tap">tap ▸</span></span><span class="meaning">Praised again and again, continuously.</span></button>
+      <button class="name-card" type="button"><span class="nm">Ahmad <span class="tap">tap ▸</span></span><span class="meaning">The most praiseworthy — the highest quality of praise.</span></button>
+      <button class="name-card" type="button"><span class="nm">Al-Mahi <span class="tap">tap ▸</span></span><span class="meaning">Through him Allah wipes away disbelief.</span></button>
+      <button class="name-card" type="button"><span class="nm">Al-Hashir <span class="tap">tap ▸</span></span><span class="meaning">The first to be resurrected; people are gathered after him.</span></button>
+      <button class="name-card" type="button"><span class="nm">Al-Aqib <span class="tap">tap ▸</span></span><span class="meaning">The last — no prophet after him.</span></button>
+      <button class="name-card" type="button"><span class="nm">Nabi at-Tawbah <span class="tap">tap ▸</span></span><span class="meaning">Prophet of Repentance.</span></button>
+      <button class="name-card" type="button"><span class="nm">Nabi al-Malhama <span class="tap">tap ▸</span></span><span class="meaning">Prophet of great trials.</span></button>
+    </div>
+    <p class="src-note">The five names: Sahih al-Bukhari 3532. The two further names he gave himself: Sahih Muslim 2355 — where the last of the names is reported in two wordings, Prophet of great trials and Prophet of Mercy.</p>
+  </section>
+
+  <section>
+    <h2>Honours given to no one else</h2>
+    <ul class="honours">
+      <li><b>The final prophet</b> — the seal of the prophets (Qur'an 33:40).</li>
+      <li><b>His prophethood was decreed before Adam was given a soul</b> — “While Adam was between (being) soul and body.” (Jami` at-Tirmidhi 3609, Sahih)</li>
+      <li><b>Sent to all humanity</b> — and even to the jinn.</li>
+      <li><b>Helped with awe</b> cast into his enemies' hearts a month's journey away. (Sahih al-Bukhari 335)</li>
+      <li><b>His ummah the largest</b> — “I hope that you will be two-thirds of the people of Paradise.” (Sahih al-Bukhari 6528)</li>
+      <li><b>The Qur'an</b> — a living miracle we can still hold and hear.</li>
+      <li><b>The Night Journey</b> — taken by night to the heavens.</li>
+      <li><b>First to be resurrected, first to enter Jannah</b> — and Al-Wasilah, the highest level of Jannah, beneath the Throne, for one servant only.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>The verses</h2>
+
+    <div class="verse-card">
+      <span class="ar" dir="rtl">وَرَفَعْنَا لَكَ ذِكْرَكَ</span>
+      <div class="en">“and elevated your renown for you?”</div>
+      <div class="ref">Surah Ash-Sharh 94:4 · Khattab, <i>The Clear Quran</i></div>
+    </div>
+
+    <div class="verse-card">
+      <span class="ar" dir="rtl">وَمَآ أَرْسَلْنَـٰكَ إِلَّا رَحْمَةً لِّلْعَـٰلَمِينَ</span>
+      <div class="en">“We have sent you ˹O Prophet˺ only as a mercy for the whole world.”</div>
+      <div class="ref">Surah Al-Anbiya 21:107 · Khattab, <i>The Clear Quran</i></div>
+    </div>
+
+    <div class="verse-card">
+      <span class="ar" dir="rtl">مَّا كَانَ مُحَمَّدٌ أَبَآ أَحَدٍ مِّن رِّجَالِكُمْ وَلَـٰكِن رَّسُولَ ٱللَّهِ وَخَاتَمَ ٱلنَّبِيِّـۧنَ ۗ وَكَانَ ٱللَّهُ بِكُلِّ شَىْءٍ عَلِيمًا</span>
+      <div class="en">“Muḥammad is not the father of any of your men, but is the Messenger of Allah and the seal of the prophets.”</div>
+      <div class="ref">Surah Al-Ahzab 33:40 · Khattab, <i>The Clear Quran</i></div>
+    </div>
+
+    <div class="verse-card">
+      <span class="ar" dir="rtl">وَمُبَشِّرًۢا بِرَسُولٍ يَأْتِى مِنۢ بَعْدِى ٱسْمُهُۥٓ أَحْمَدُ</span>
+      <div class="en">“…giving good news of a messenger after me whose name will be Aḥmad.”</div>
+      <div class="ref">Surah As-Saff 61:6 (part of the verse) · Khattab, <i>The Clear Quran</i></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Reflection</h2>
+    <p class="lede">Allah raised his renown before we learn anything about his life — his name, his rank, and his honours all come first. What does that tell you about where his rank comes from?</p>
+  </section>
+
+  <section>
+    <div class="day-card" id="dayCard">
+      <div class="label">Check · Day 1</div>
+      <h3>One question</h3>
+      <div class="quiz" id="quiz">
+        <div class="q">Which of his names means that through him Allah wipes away disbelief?</div>
+        <button class="opt" type="button" data-correct="true">Al-Mahi</button>
+        <button class="opt" type="button" data-correct="false">Al-Hashir</button>
+        <button class="opt" type="button" data-correct="false">Al-Aqib</button>
+        <div class="feedback" id="feedback"></div>
+      </div>
+      <div class="done-note" id="doneNote">✓ Day 1 complete — you have begun the journey. Come back tomorrow for Day 2.</div>
+      <p style="margin-top:16px"><a href="../index.html">← Back to The Messenger</a></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <p class="src-note"><b>Qur'an</b> (Khattab, <i>The Clear Quran</i>, 2022): 94:4; 21:107; 33:40; 61:6 (part of the verse).</p>
+    <p class="src-note"><b>Hadith:</b> Sahih al-Bukhari 3532 (the five names); Sahih Muslim 2355 (the two further names); Jami` at-Tirmidhi 3609 (prophethood decreed before Adam was given a soul); Sahih al-Bukhari 335 (helped with awe a month's journey away); Sahih al-Bukhari 6528 (two-thirds of the people of Paradise).</p>
+    <p class="src-note">Next: his appearance, his mannerisms, and his way of life.</p>
+  </section>
+</main>
+
+<footer>
+  The Messenger — a 365-day Seerah micro-learning series · ﷺ · <a href="../index.html">Home</a>
+</footer>
+
+<script>
+(function(){
+  var KEY = 'the-messenger-progress';
+
+  /* tap-through steps */
+  var STEPS = [
+    'We begin before the birth — with who he is. To know his life, first know his rank.',
+    'Allah raised his renown: “and elevated your renown for you?” (94:4). His name is raised above all creation.',
+    'He gave him names that no one else carries, and honours no other prophet was given.',
+    'Only then do we turn to his birth, his childhood, and his life — next: his appearance, his mannerisms, and his way of life.'
+  ];
+  var idx = 0;
+  var stepText = document.getElementById('stepText');
+  var stepCount = document.getElementById('stepCount');
+  var dots = document.getElementById('dots').children;
+  var nextBtn = document.getElementById('nextStep');
+  function renderStep(){
+    stepText.textContent = STEPS[idx];
+    stepCount.textContent = 'Step ' + (idx + 1) + ' of ' + STEPS.length;
+    for(var i = 0; i < dots.length; i++){
+      dots[i].className = i === idx ? 'on' : '';
+    }
+    nextBtn.textContent = idx === STEPS.length - 1 ? 'Start again ↺' : 'Next →';
+  }
+  nextBtn.addEventListener('click', function(){
+    idx = (idx + 1) % STEPS.length;
+    renderStep();
+  });
+  renderStep();
+
+  /* names explorer */
+  var cards = document.querySelectorAll('.name-card');
+  cards.forEach(function(card){
+    card.addEventListener('click', function(){
+      card.classList.toggle('open');
+      var tap = card.querySelector('.tap');
+      if(tap){ tap.textContent = card.classList.contains('open') ? 'tap ▾' : 'tap ▸'; }
+    });
+  });
+
+  /* quiz + progress */
+  var feedback = document.getElementById('feedback');
+  var doneNote = document.getElementById('doneNote');
+  var opts = document.querySelectorAll('#quiz .opt');
+  function readDays(){
+    try{
+      var v = parseInt(window.localStorage.getItem(KEY), 10);
+      return isNaN(v) || v < 0 ? 0 : Math.min(v, 365);
+    }catch(e){ return 0; }
+  }
+  function saveDays(n){
+    try{ window.localStorage.setItem(KEY, String(n)); }catch(e){}
+  }
+  function markDone(){
+    doneNote.classList.add('show');
+  }
+  if(readDays() >= 1){
+    markDone();
+    opts.forEach(function(o){ o.disabled = true; });
+    var correct = document.querySelector('#quiz .opt[data-correct="true"]');
+    if(correct){ correct.classList.add('correct'); }
+    feedback.textContent = 'Day 1 already complete — well done.';
+    feedback.className = 'feedback show good';
+  }
+  opts.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(btn.getAttribute('data-correct') === 'true'){
+        btn.classList.add('correct');
+        feedback.textContent = 'Correct — Al-Mahi: through him Allah wipes away disbelief. Day 1 complete.';
+        feedback.className = 'feedback show good';
+        opts.forEach(function(o){ o.disabled = true; });
+        if(readDays() < 1){ saveDays(1); }
+        markDone();
+      }else{
+        btn.classList.add('wrong');
+        btn.disabled = true;
+        feedback.textContent = 'Not quite — look again at the names above. Try another answer.';
+        feedback.className = 'feedback show bad';
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
