@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Messenger — Read the Journey</title>
+<meta name="description" content="The Messenger — the life of Prophet Muhammad, peace be upon him, day by day: story, verses, reflection and check, from the introduction to just before the Battle of Badr.">
+<style>
+/* Mizan-lean: warm beige, gold-brown accents, serif headings, clean panels. Mobile-first. */
+:root{
+  --bg:#f7f2e8; --bg2:#f3ecdc; --panel:#fffdf7; --panel2:#f3ecdc;
+  --ink:#2b2118; --muted:#5d5142; --faint:#6b5d49;
+  --gold:#8a6d1f; --gold-text:#7a5c00; --gold-dim:#a68a3c;
+  --green:#166b2d; --red:#b3261e;
+  --line:#ddd2bd; --chip:#efe6d0;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:18px;line-height:1.6}
+a{color:var(--gold-text)}
+.ar{font-family:"Traditional Arabic","Amiri","Scheherazade New",serif;
+  font-size:1.25em;direction:rtl}
+
+.reader-head{background:var(--bg2);border-bottom:1px solid var(--line);
+  padding:16px 18px 12px;position:sticky;top:0;z-index:10}
+.reader-head-inner{max-width:520px;margin:0 auto}
+.reader-head h1{font-size:1.25rem;margin:0;line-height:1.3;
+  font-family:Georgia,"Times New Roman",serif}
+.reader-head h1 a{color:var(--ink);text-decoration:none}
+.progress-line{display:flex;justify-content:space-between;align-items:baseline;
+  color:var(--muted);font-size:.85rem;margin:8px 0 6px}
+.progress-track{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;background:var(--gold);border-radius:999px;width:0%;
+  transition:width .3s ease}
+.head-links{margin-top:8px;font-size:.9rem}
+.head-links a{margin-right:14px}
+.head-links .reset{color:var(--faint);cursor:pointer;background:none;border:none;
+  padding:0;font-size:.9rem;text-decoration:underline}
+
+main{max-width:520px;margin:0 auto;padding:6px 18px 30px}
+
+/* day list */
+.day-list h2{font-family:Georgia,"Times New Roman",serif;font-size:1.5rem;margin:20px 0 4px}
+.day-list .lede{color:var(--muted);margin:0 0 16px}
+.day-list ol{list-style:none;margin:0;padding:0}
+.day-list li{margin:0}
+.day-btn{display:flex;width:100%;align-items:baseline;gap:10px;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:13px 15px;margin-bottom:9px;font-size:1rem;color:var(--ink);
+  cursor:pointer;text-align:left;min-height:52px}
+.day-btn .num{color:var(--gold-text);font-weight:700;min-width:2.5ch}
+.day-btn .ttl{flex:1}
+.day-btn .ttl small{display:block;color:var(--faint);font-size:.82rem}
+.day-btn .pct{color:var(--gold-text);font-size:.85rem;white-space:nowrap}
+.day-btn:disabled{opacity:.55;cursor:default}
+.day-btn .soon{color:var(--faint);font-size:.82rem;white-space:nowrap}
+
+/* reader */
+.rpage{display:none}
+.rpage.active{display:block}
+.rpage .part{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--gold-text);font-weight:700;margin:18px 0 2px}
+.rpage h2{font-family:Georgia,"Times New Roman",serif;font-size:1.6rem;
+  margin:0 0 12px;line-height:1.3}
+.rpage p{margin:0 0 14px}
+.verse-card{background:var(--panel2);border-left:4px solid var(--gold);
+  border-radius:0 10px 10px 0;padding:14px 18px;margin:18px 0}
+.verse-card .ar{font-size:1.5rem;line-height:1.9;display:block;margin-bottom:8px}
+.verse-card .en{font-family:Georgia,"Times New Roman",serif;font-size:1.05rem}
+.verse-card .ref{color:var(--muted);font-size:.85rem;margin-top:6px}
+.verse-note{color:var(--muted);font-family:Georgia,"Times New Roman",serif}
+.reflect-q{font-family:Georgia,"Times New Roman",serif;font-size:1.1rem;
+  color:#3d3222;background:var(--panel2);border-left:4px solid var(--gold);
+  border-radius:0 10px 10px 0;padding:14px 18px;margin:18px 0}
+.quiz{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:16px 18px;margin:18px 0}
+.quiz .q{font-weight:700;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);
+  border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:9px;
+  font-size:1rem;color:var(--ink);cursor:pointer;min-height:48px}
+.opt:hover{border-color:var(--gold-dim)}
+.opt.correct{border-color:var(--green);background:#e6f0e6}
+.opt.wrong{border-color:var(--red);background:#fdecea}
+.opt:disabled{cursor:default;opacity:.85}
+.feedback{margin-top:10px;font-weight:700;display:none}
+.feedback.show{display:block}
+.feedback.good{color:var(--green)}
+.feedback.bad{color:var(--red)}
+.done-note{display:none;background:#e6f0e6;border:1px solid var(--green);
+  border-radius:10px;padding:12px 16px;margin-top:14px;color:var(--ink)}
+.done-note.show{display:block}
+.src-note{color:var(--faint);font-size:.85rem;margin-top:14px}
+
+/* page menu */
+.menu{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:12px 16px;margin:16px 0}
+.menu h3{font-size:1rem;margin:4px 0 8px;font-family:Georgia,"Times New Roman",serif}
+.menu ol{list-style:none;margin:0;padding:0}
+.menu button{display:flex;width:100%;align-items:baseline;gap:8px;
+  background:none;border:none;border-bottom:1px solid var(--line);
+  padding:9px 2px;font-size:.95rem;color:var(--ink);cursor:pointer;text-align:left}
+.menu button .num{color:var(--gold-text);font-weight:700;min-width:2ch}
+.menu button .kind{color:var(--faint);font-size:.8rem;min-width:74px}
+.menu button .dot{margin-left:auto;color:var(--gold);font-weight:700}
+.menu button.current{font-weight:700}
+.menu button.current .ttl{text-decoration:underline}
+
+.pagenav{display:flex;gap:10px;margin:26px 0 8px}
+.pagenav .btn{flex:1}
+.btn{background:var(--gold);color:#fffdf7;border:none;border-radius:999px;
+  padding:13px 20px;font-size:1rem;cursor:pointer;min-height:48px}
+.btn:hover{background:var(--gold-text)}
+.btn.ghost{background:var(--chip);color:var(--muted);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+
+footer{max-width:520px;margin:0 auto;padding:0 18px 40px;color:var(--faint);font-size:.85rem}
+footer a{color:var(--faint)}
+</style>
+</head>
+<body>
+<header class="reader-head">
+  <div class="reader-head-inner">
+    <h1><a href="index.html">The Messenger</a> — Read the Journey</h1>
+    <div class="progress-line"><span id="pageLabel">Choose a day to begin</span><span id="pctLabel"></span></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="head-links">
+      <a href="#" id="allDaysLink">All days</a>
+      <a href="index.html">← Home</a>
+      <button class="reset" id="resetProgress" type="button">Reset progress</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="day-list" id="dayList">
+    <h2>Thirty-one days</h2>
+    <p class="lede">One day per lecture, from the introduction to just before the Battle of Badr. Each day is a short journey of story, verses, reflection and check — swipe through its pages.</p>
+    <ol id="dayListItems"></ol>
+  </div>
+
+  <div id="dayReader" hidden>
+    <div class="menu" id="pageMenu">
+      <h3 id="pageMenuTitle">In this day</h3>
+      <ol id="pageMenuList"></ol>
+    </div>
+    <div id="pages">
+<section class="rpage" data-day="1" data-page="1" data-kind="story" data-title="Before the Birth, First Know Who He Is"><p class="part">Day 1 · The Beginning</p><h2>Before the Birth, First Know Who He Is</h2><p>Before we hear about his birth, his childhood, or his battles, the lecture begins somewhere else entirely: with who he is. The story of a life is usually told from the beginning, but the Seerah is told from the top down. First we are given a taster of his unique specialities — the honours Allah gave him and no one else — so that we know whose life we are about to study.</p><p>Scholars list as many as fifty of these special honours; around fifteen are covered in this first lecture, and they are enough to change the way we read everything that follows. That is the order of this whole journey: first his names, then his honours, and only then his birth, his childhood, and his life.</p><p>Allah raised his renown before we learn anything about him. His name, his rank, and his honours all come first — and that tells us something before a single event of his life has even begun: his rank does not come from what he did. It comes from who Allah made him.</p></section>
+
+<section class="rpage" data-day="1" data-page="2" data-kind="story" data-title="I Have Five Names"><p class="part">Day 1 · The Beginning</p><h2>“I Have Five Names”</h2><p>He told us his own names. Jubair ibn Mut‘im reported that the Messenger of Allah, peace be upon him, said: “I have five names: I am Muhammad and Ahmad; I am Al-Mahi through whom Allah will eliminate infidelity; I am Al-Hashir who will be the first to be resurrected, the people being resurrected thereafter; and I am also Al-‘Aqib, for there will be no prophet after me.” (Sahih al-Bukhari 3532)</p><p>Five names, each one a description, not a decoration. Each name tells us something about who he is and what Allah gave him to do. These are names Allah gave him — names that belong to him alone, given to no one before him. Over the next few pages we take them one by one — and then the two further names he gave himself.</p></section>
+
+<section class="rpage" data-day="1" data-page="3" data-kind="story" data-title="Muhammad"><p class="part">Day 1 · The Beginning</p><h2>Muhammad</h2><p>Muhammad means praised again and again, continuously. It is a name built from praise itself: not praised once, not praised sometimes, but praised over and over, without end.</p><p>It is the name by which the whole world would come to know him. It is also the name Allah chose for him in the Qur’an, where he is called Muhammad, the Messenger of Allah. A name of praise, for a man whose praise would never stop — in every land, in every age, in every prayer, his name is still spoken with blessings upon it. The praise does not belong to one people or one century. It rises from every corner of the earth, wherever his message has reached, and it has not stopped since the day he was named.</p></section>
+
+<section class="rpage" data-day="1" data-page="4" data-kind="story" data-title="Ahmad"><p class="part">Day 1 · The Beginning</p><h2>Ahmad</h2><p>Ahmad means the most praiseworthy — the highest quality of praise. If Muhammad is the one praised again and again, Ahmad is the one most worthy of that praise.</p><p>It is the name by which Jesus, peace be upon him, foretold him long before he was born: a messenger after me whose name will be Ahmad. The glad tidings were given by name, centuries before the child was born in Makkah. The name was waiting for him before he arrived — and when he came, he carried it. Both of his first names come from the same root of praise, but Ahmad reaches further: not only praised again and again, but praised above all others, in the highest degree. The two names together say what one alone could not — that his praise is both unending and unmatched.</p></section>
+
+<section class="rpage" data-day="1" data-page="5" data-kind="story" data-title="Al-Mahi"><p class="part">Day 1 · The Beginning</p><h2>Al-Mahi</h2><p>Al-Mahi is the one through whom Allah wipes away disbelief. His coming was not only the arrival of a man; it was the end of an age. The darkness that had covered the world — the idols, the buried daughters, the worship of everything except Allah — began to lift with him.</p><p>Through his message, disbelief was wiped away from hearts and from lands, not by force of arms alone, but by the light of what he brought. Wherever his call reached, the old darkness could not stand beside it. The idols fell, the buried customs were abandoned, and the worship of Allah alone took the place of the worship of many. That is what his name promises: that through him, Allah erases disbelief — from the heart of the believer first, and then from the world around him.</p></section>
+
+<section class="rpage" data-day="1" data-page="6" data-kind="story" data-title="Al-Hashir"><p class="part">Day 1 · The Beginning</p><h2>Al-Hashir</h2><p>Al-Hashir is the first to be resurrected, with all people gathered after him. On the Day when every soul is raised from its resting place, he is raised first — and humanity is gathered behind him.</p><p>The Qur’an pictures that moment: “They will cry, ‘Woe to us! Who has raised us up from our place of rest?’” The answer begins with him. He leads the gathering, just as he led the life of this world. First in resurrection, as he was first in rank. He is not raised among the crowd, waiting to see what will happen. He is raised first, and all of humanity is gathered after him, at his feet — the whole of mankind, from the first to the last, assembled behind the one Allah chose to lead them.</p></section>
+
+<section class="rpage" data-day="1" data-page="7" data-kind="story" data-title="Al-Aqib"><p class="part">Day 1 · The Beginning</p><h2>Al-Aqib</h2><p>Al-Aqib is the last — there will be no prophet after him. He is the seal of the prophets, the one in whom prophethood is completed and closed.</p><p>Every prophet before him pointed forward to a messenger still to come. He is the one they pointed to. And after him, the door of prophethood is shut: no new messenger, no new scripture, no new law. What he brought is the final word, and it is enough for the rest of time. That is why his name is Al-Aqib — the one who comes after all the others, closing the line of prophets. He stands at the end of a long chain that began with the first man, and after him there is no one left to wait for.</p></section>
+
+<section class="rpage" data-day="1" data-page="8" data-kind="story" data-title="Prophet of Repentance, Prophet of Great Trials"><p class="part">Day 1 · The Beginning</p><h2>Prophet of Repentance, Prophet of Great Trials</h2><p>He gave himself two further names. Abu Musa al-Ash‘ari reported that the Messenger of Allah, peace be upon him, named himself to his Companions: “I am Muhammad, Ahmad, Al-Muqaffi, Al-Hashir, the Prophet of Repentance, and the Prophet of Mercy.” (Sahih Muslim 2355)</p><p>He is Nabi at-Tawbah, the Prophet of Repentance: his coming opened wide the door of return to Allah. And he is Nabi al-Malhama, the Prophet of great trials: his life was marked by struggle, hardship, and battle, and he faced them all. The last of these names is reported in two wordings — in one transmission, Prophet of great trials; in Muslim’s wording, Prophet of Mercy. Both are true of him: he endured the trials, and he brought the mercy.</p></section>
+
+<section class="rpage" data-day="1" data-page="9" data-kind="check" data-title="Check"><p class="part">Day 1 · Check</p><div class="quiz"><div class="q">Which of his names means that through him Allah wipes away disbelief?</div><button class="opt" type="button" data-correct="true">Al-Mahi</button><button class="opt" type="button" data-correct="false">Al-Hashir</button><button class="opt" type="button" data-correct="false">Al-Aqib</button><div class="feedback" data-good="Correct — Al-Mahi: through him Allah wipes away disbelief." data-bad="Not quite — look again at the names above. Try another answer."></div></div></section>
+
+<section class="rpage" data-day="1" data-page="10" data-kind="story" data-title="Honours: The Final Prophet"><p class="part">Day 1 · The Beginning</p><h2>Honours: The Final Prophet</h2><p>The first of his honours is that he is the final prophet — the seal of the prophets. The Qur’an says it plainly: Muhammad is not the father of any of your men, but is the Messenger of Allah and the seal of the prophets. (33:40)</p><p>And his prophethood was decreed long before his birth — before Adam was even given a soul. He was asked, “When was prophethood established for you?” He said: “While Adam was between soul and body.” (Jami‘ at-Tirmidhi 3609) Before the first man breathed, the last prophet was already chosen. He was not an afterthought, and his coming was not an accident of history. His rank was written before the world had even begun — the seal of the prophets, decreed before the first prophet’s soul entered his body.</p></section>
+
+<section class="rpage" data-day="1" data-page="11" data-kind="story" data-title="Honours: Sent to All, Helped with Awe"><p class="part">Day 1 · The Beginning</p><h2>Honours: Sent to All, Helped with Awe</h2><p>Every prophet before him was sent to his own people alone. He was sent to all humanity — and even to the jinn. His message was not for one tribe, one land, or one age, but for every person until the end of time.</p><p>And he was helped with awe cast into his enemies’ hearts a month’s journey away. Jabir ibn ‘Abdullah reported that the Prophet, peace be upon him, said: “I have been given five things which were not given to anyone else before me. Allah made me victorious by awe, by His frightening my enemies, for a distance of one month’s journey… and I have been sent to all mankind.” (Sahih al-Bukhari 335) The same hadith lists the five gifts given to him and to no prophet before him: victory by awe, the earth made a place of prayer, the spoils of war made lawful, the right of intercession, and a mission to all mankind.</p></section>
+
+<section class="rpage" data-day="1" data-page="12" data-kind="story" data-title="Honours: The Largest Ummah, the Living Miracle"><p class="part">Day 1 · The Beginning</p><h2>Honours: The Largest Ummah, the Living Miracle</h2><p>His community will be the largest of all. Ibn Buraidah reported from his father that the Messenger of Allah, peace be upon him, said: “The people of Paradise are a hundred and twenty rows, eighty of them are from this nation, and forty are from the rest of the nations.” (Jami‘ at-Tirmidhi 2546, Hasan) Eighty of a hundred and twenty — two-thirds of the people of Paradise will be from his ummah.</p><p>And his miracle is not a wonder of the past that we must take on trust. The Qur’an is his greatest, living miracle — one we can still hold in our hands and hear with our ears today. Other prophets were given signs that their people saw and that passed with them. His sign remains: the same words, recited in every land, still guiding, still challenging, still alive.</p></section>
+
+<section class="rpage" data-day="1" data-page="13" data-kind="story" data-title="Honours: The Night Journey and the Highest Station"><p class="part">Day 1 · The Beginning</p><h2>Honours: The Night Journey and the Highest Station</h2><p>He alone was taken by night to the heavens — the Night Journey and the Ascension, when he was called up to Allah’s presence in a way given to no one else.</p><p>He will be the first to be resurrected, the first to be clothed, the first to cross the Sirat, and the first to knock on the gates of Paradise and enter. Al-Wasilah, the highest level of Paradise beneath the Throne, is reserved for one servant only — and it is his. He is the leader of the children of Adam. And on the Day of Judgement, when all humanity begs for someone to intercede so that the Reckoning may begin, he will stand at Al-Maqam al-Mahmud, the Praiseworthy Station.</p></section>
+
+<section class="rpage" data-day="1" data-page="14" data-kind="check" data-title="Check"><p class="part">Day 1 · Check</p><div class="quiz"><div class="q">Of the hundred and twenty rows of the people of Paradise, how many will be from this nation?</div><button class="opt" type="button" data-correct="false">Forty</button><button class="opt" type="button" data-correct="true">Eighty</button><button class="opt" type="button" data-correct="false">All one hundred and twenty</button><div class="feedback" data-good="Correct — eighty of the hundred and twenty rows are from this nation: two-thirds of the people of Paradise." data-bad="Not quite — remember the rows hadith. Try again."></div></div></section>
+
+<section class="rpage" data-day="1" data-page="15" data-kind="verse" data-title="Surah Ash-Sharh 94:4"><p class="part">Day 1 · A verse</p><div class="verse-card"><span class="ar" dir="rtl">وَرَفَعْنَا لَكَ ذِكْرَكَ</span><div class="en">“and elevated your renown for you?”</div><div class="ref">Surah Ash-Sharh 94:4 · Khattab, <i>The Clear Quran</i></div></div><p class="verse-note">His renown was raised before his story even begins.</p></section>
+
+<section class="rpage" data-day="1" data-page="16" data-kind="verse" data-title="Surah Al-Anbiya 21:107"><p class="part">Day 1 · A verse</p><div class="verse-card"><span class="ar" dir="rtl">وَمَآ أَرْسَلْنَـٰكَ إِلَّا رَحْمَةً لِّلْعَـٰلَمِينَ</span><div class="en">“We have sent you ˹O Prophet˺ only as a mercy for the whole world.”</div><div class="ref">Surah Al-Anbiya 21:107 · Khattab, <i>The Clear Quran</i></div></div><p class="verse-note">The whole day rests on this verse: he came as a mercy.</p></section>
+
+<section class="rpage" data-day="1" data-page="17" data-kind="verse" data-title="Surah Al-Ahzab 33:40"><p class="part">Day 1 · A verse</p><div class="verse-card"><span class="ar" dir="rtl">مَّا كَانَ مُحَمَّدٌ أَبَآ أَحَدٍ مِّن رِّجَالِكُمْ وَلَـٰكِن رَّسُولَ ٱللَّهِ وَخَاتَمَ ٱلنَّبِيِّـۧنَ ۗ وَكَانَ ٱللَّهُ بِكُلِّ شَىْءٍ عَلِيمًا</span><div class="en">“Muḥammad is not the father of any of your men, but is the Messenger of Allah and the seal of the prophets. And Allah has ˹perfect˺ knowledge of all things.”</div><div class="ref">Surah Al-Ahzab 33:40 · Khattab, <i>The Clear Quran</i></div></div><p class="verse-note">The seal of the prophets — no prophet after him.</p></section>
+
+<section class="rpage" data-day="1" data-page="18" data-kind="verse" data-title="Surah As-Saff 61:6"><p class="part">Day 1 · A verse</p><div class="verse-card"><span class="ar" dir="rtl">وَمُبَشِّرًۢا بِرَسُولٍ يَأْتِى مِنۢ بَعْدِى ٱسْمُهُۥٓ أَحْمَدُ</span><div class="en">“…giving good news of a messenger after me whose name will be Aḥmad.”</div><div class="ref">Surah As-Saff 61:6 (part of the verse) · Khattab, <i>The Clear Quran</i></div></div><p class="verse-note">Jesus foretold him by name, long before he was born.</p></section>
+
+<section class="rpage" data-day="1" data-page="19" data-kind="reflection" data-title="The Darkness Before Him"><p class="part">Day 1 · Reflection</p><h2>The Darkness Before Him</h2><p>He appeared at a time when people had lost the knowledge of the true religion and had gone back to worshipping idols — idols of stone, of earth, of bread, and even of cheese. They would cut their idols into pieces and eat them, and their only excuse was that they were following their forefathers.</p><p>They buried their daughters alive. A father would take his little girl by the hand, telling her she was going to see her uncle, and push her into a well while she cried out, “Daddy, Daddy!” Women were despised — not only in Arabia, but in the Roman and Persian lands too. Hearts had grown hard. Every day a pit was dug in the desert for an innocent girl. The powerful crushed the weak, bloodshed was counted a virtue, and the family itself had been destroyed.</p><p class="reflect-q">What does a world look like when it has lost the knowledge of the One God?</p></section>
+
+<section class="rpage" data-day="1" data-page="20" data-kind="reflection" data-title="The World Was Waiting"><p class="part">Day 1 · Reflection</p><h2>The World Was Waiting</h2><p>When a Companion once asked the Messenger of Allah to talk about himself, he spoke of himself as the answer to Abraham’s prayer and the glad tidings Jesus gave.</p><p>Long before he was born, Abraham had prayed: “Our Lord! Raise from among them a messenger who will recite to them Your revelations, teach them the Book and wisdom, and purify them. Indeed, You ˹alone˺ are the Almighty, All-Wise.” (2:129) A messenger from among them — from their own people, speaking their own tongue, teaching them and purifying them.</p><p>Centuries passed between that prayer and its answer. The world waited in darkness, and the prayer waited with it — until the answer finally came.</p><p class="reflect-q">Abraham prayed, and the answer came centuries later. What does that teach us about prayer?</p></section>
+
+<section class="rpage" data-day="1" data-page="21" data-kind="reflection" data-title="Jesus’ Glad Tidings"><p class="part">Day 1 · Reflection</p><h2>Jesus’ Glad Tidings</h2><p>Jesus, son of Mary, said to his people: “O children of Israel! I am truly Allah’s messenger to you, confirming the Torah which came before me, and giving good news of a messenger after me whose name will be Aḥmad.” (61:6)</p><p>He was not the only one who pointed forward. All the prophets who came before spoke of him and predicted his coming. And Allah made a covenant with the prophets themselves: that they would believe in and help the Messenger who would come after them and confirm the message they had brought. (3:81)</p><p>He was expected — by Abraham, by Jesus, and by every prophet between them. He did not arrive unannounced. He arrived as the one they had all been waiting for.</p><p class="reflect-q">Every prophet pointed forward to him. What does it mean to follow a messenger whom all the prophets themselves awaited?</p></section>
+
+<section class="rpage" data-day="1" data-page="22" data-kind="reflection" data-title="The Awaited One Recognised"><p class="part">Day 1 · Reflection</p><h2>The Awaited One Recognised</h2><p>The old scriptures still carried the signs. “The Lord came from Sinai and dawned over them from Seir; He shone forth from Mount Paran.” Sinai is where Moses received the Torah. Seir, in Palestine, is where Jesus received revelation. And Paran is the mountain range in Makkah — the desert where Hagar was left with her son Ishmael, and where the well of Zamzam lies.</p><p>It was because of such clear predictions that the Jews were expecting the Last Prophet, and knew he would appear in Makkah. And when he came, they recognised him — as the Qur’an says, “Those We have given the Scripture recognize this ˹Prophet˺ as they recognize their own children.” (2:146) Yet most of them did not believe. Envy and rivalry held them back from a truth they knew.</p><p class="reflect-q">They recognised him as they recognise their own sons — yet many turned away. What holds a person back from a truth they recognise?</p></section>
+
+<section class="rpage" data-day="1" data-page="23" data-kind="reflection" data-title="Salman the Seeker"><p class="part">Day 1 · Reflection</p><h2>Salman the Seeker</h2><p>Salman al-Farisi was one of those seekers. Born a fire-worshipper in Persia, he left his home with a burning desire to find the eternal truth. He served Christian monks one after another, and the last of them, on his deathbed, told him the Last Prophet was about to appear — that he would come with the pure creed of Abraham, that he would not eat of charity but would accept gifts, and that the seal of prophethood would be between his shoulders.</p><p>Salman joined a caravan, was sold as a slave, and was taken at last to Madina. There he heard that a man from Makkah, claiming prophethood, had come to Quba. He went to him and tested the signs one by one: food given as charity, which the Prophet did not touch; food given as a gift, which he ate with his Companions; and the seal between his shoulders, which Salman saw and kissed in tears.</p><p>People who sincerely sought him found him.</p><p class="reflect-q">Salman’s search took years, slavery, and a long road. What would you give up to find the truth?</p></section>
+
+<section class="rpage" data-day="1" data-page="24" data-kind="reflection" data-title="Known as the Trustworthy"><p class="part">Day 1 · Reflection</p><h2>Known as the Trustworthy</h2><p>Everyone agreed on his truthfulness and trustworthiness. He never lied, never cheated, never broke his word. He was called “the Truthful, Trustworthy Man” — even by his bitterest enemies. People would say: if you must travel and need someone to look after your wife, entrust her to Muhammad without hesitation; if you want to entrust your wealth, entrust it to him, for he will never touch it.</p><p>In the early days of his prophethood, he summoned the Quraysh to the foot of a hill and asked: “Would you believe me if I told you an enemy host was waiting behind this hill to attack you?” Everyone answered that they would — even his uncle Abu Lahab, who would become his bitterest enemy.</p><p>Later, when the Quraysh sent ‘Utba to persuade him to stop, ‘Utba heard him recite the Qur’an and returned home trembling. “He’s a truthful person,” he told them. “His words weren’t poetry.” Yet pride, envy, and rivalry held them back. They knew he never lied — and still refused him.</p><p class="reflect-q">They knew he never lied — and still refused him. What is stronger than the truth in a person’s heart?</p></section>
+
+<section class="rpage" data-day="1" data-page="25" data-kind="reflection" data-title="Mercy to the Worlds"><p class="part">Day 1 · Reflection</p><h2>Mercy to the Worlds</h2><p>He was sent as a mercy — and not only to those who believed in him. When humanity was in dire need of someone to destroy unbelief and breathe new life into the world, God raised Muhammad. The whole world was waiting for him, not one tribe or one nation.</p><p>That is what “a mercy for the whole world” means. His mercy was for the needy who cry out, the afflicted who have no one to help, the weak and the poor. He came to deliver them from oppression and violence, to take pity on them and save them. The Psalms spoke of such a one long before he came: one who would rescue the needy from death, because their blood is precious in his sight.</p><p>A mercy is not a gift kept for friends. It is sent to the whole world — to believers and unbelievers alike, to all people and even to the jinn.</p><p class="reflect-q">If he was sent as a mercy for the whole world, what does his mercy ask of us toward people who do not believe as we do?</p></section>
+
+<section class="rpage" data-day="1" data-page="26" data-kind="reflection" data-title="His Name Endures"><p class="part">Day 1 · Reflection</p><h2>His Name Endures</h2><p>Long before he was born, the Psalms sang of him: “May his name endure for ever; may it continue as long as the sun. All nations will be blessed through him, and they will call him blessed.”</p><p>And so it is. Fourteen centuries have passed, and his name is still called in every land, in every prayer, in every adhan — Muhammad, the Praised One, Ahmad, the Most Praiseworthy. Allah raised his renown, and no power on earth has been able to lower it.</p><p>The men who opposed him — the powerful, the rich, the proud — are remembered now, if at all, only for having opposed him. His name endures, because it was Allah who raised it. Honour that comes from Allah does not fade with time.</p><p class="reflect-q">His name was raised by Allah, not by armies or empires. Where does lasting honour really come from?</p></section>
+
+<section class="rpage" data-day="1" data-page="27" data-kind="check" data-title="Check"><p class="part">Day 1 · Check</p><div class="quiz"><div class="q">What does it mean that he was sent “as a mercy for the whole world”?</div><button class="opt" type="button" data-correct="false">His message was only for the Arabs of his own time</button><button class="opt" type="button" data-correct="true">His mercy reaches all people, not only believers</button><button class="opt" type="button" data-correct="false">His mercy was only for those who already believed</button><div class="feedback" data-good="Correct — he was sent as a mercy for the whole world: for believers and unbelievers, for all people and even for the jinn." data-bad="Not quite — remember the verse: he was sent as a mercy for the whole world, not for one people. Try again."></div></div></section>
+
+<section class="rpage" data-day="1" data-page="28" data-kind="sources" data-title="Sources"><p class="part">Day 1 · Sources</p><h2>Sources</h2><p class="src-note"><b>Qur'an</b> (Khattab, <i>The Clear Quran</i>, 2022): 94:4; 21:107; 33:40; 61:6 (part of the verse); 2:129; 3:81; 2:146; 36:52.</p><p class="src-note"><b>Hadith:</b> Sahih al-Bukhari 3532 (the five names); Sahih Muslim 2355 (the two further names); Jami` at-Tirmidhi 3609 (prophethood decreed before Adam was given a soul); Sahih al-Bukhari 335 (helped with awe a month's journey away); Jami` at-Tirmidhi 2546 (eighty of the hundred and twenty rows of Paradise are from this nation).</p></section>
+
+<section class="rpage" data-day="2" data-page="1" data-kind="story" data-title="The Taster Continues"><p class="part">Day 2 · The Beginning</p><h2>The Taster Continues</h2><p>Yesterday we heard his names — Muhammad, Ahmad, al-Mahi, al-Hashir, al-Aqib — and the honours given to no one else. But the lecture does not rush on to his birth. Before the life story begins, it gives us a second taster: what he looked like, how he lived, and what kind of man he was. The idea is simple. If we are going to walk in someone’s footsteps for a whole year, we should first know whose footsteps they are.</p><p>So this day is about the man himself. His face, which the Companions could scarcely describe. His home, which was simpler than the homes of his poorest followers. His heart, which carried a whole community — and every community after it — in its prayers. The lecture lingers here on purpose: before we learn what he did, we learn who he was.</p></section>
+<section class="rpage" data-day="2" data-page="2" data-kind="story" data-title="The Most Perfect in Form"><p class="part">Day 2 · The Beginning</p><h2>The Most Perfect in Form</h2><p>Prophets, the lecture explains, are sent with the most perfect inner and outer characteristics. The message they carry is the most important message ever given to humanity, so the messengers who carry it are made, inside and out, to carry it. Their beauty is not decoration. It is part of the trust.</p><p>Yusuf, peace be upon him, was given half of all beauty. The lecture pauses on this and discusses a view held by some: that this means half of the Prophet Muhammad’s own beauty — that all the beauty given to Yusuf was only half of what was given to him. The point is not to rank prophets against one another. It is to say that the man who carried the final message was made complete in every way that a human being can be complete.</p><p>And yet the Companions who saw him found their words failing them. Again and again they reached for the sun and the moon, because ordinary words fell short of what they had seen.</p></section>
+<section class="rpage" data-day="2" data-page="3" data-kind="story" data-title="Like the Sun Rising"><p class="part">Day 2 · The Beginning</p><h2>Like the Sun Rising</h2><p>Rubayyi‘ bint Mu‘awwidh was asked to describe him. She said that seeing him was like the sun rising — the face of a man whose light you could feel before you could describe it. Ka‘b ibn Malik said that when he was happy, his face lit up like the full moon, so bright that those around him knew his mood from across the room. The account of ‘Amr ibn al-‘As is highlighted in the lecture too: a man who had once opposed him, struck by a beauty he could not put into words.</p><p>These are not the words of poets trying to flatter a king. They are the words of ordinary people who met an extraordinary man and found that the language they had was not enough. The sun rises and you do not need anyone to explain it to you. The full moon appears and everyone looks up. That is how they described him — not with lists of features, but with the brightest things they knew.</p><p>What they remembered, though, was not only his face. It was what his face showed: a kindness that made strangers feel known.</p></section>
+<section class="rpage" data-day="2" data-page="4" data-kind="check" data-title="Check"><p class="part">Day 2 · Check</p><div class="quiz"><div class="q">Which Companion said the Prophet’s face lit up like the full moon when he was happy?</div><button class="opt" type="button" data-correct="false">Rubayyi‘ bint Mu‘awwidh</button><button class="opt" type="button" data-correct="true">Ka‘b ibn Malik</button><button class="opt" type="button" data-correct="false">‘Amr ibn al-‘As</button><div class="feedback" data-good="Correct — Ka‘b ibn Malik said his face lit up like the full moon when he was happy." data-bad="Not quite — Rubayyi‘ compared seeing him to the sun rising. Try again."></div></div></section>
+<section class="rpage" data-day="2" data-page="5" data-kind="story" data-title="A Simple Life"><p class="part">Day 2 · The Beginning</p><h2>A Simple Life</h2><p>Yet the man with that face lived the simplest of lives. His bed was a piece of leather stuffed with date-palm leaves — no mattress, no softness, nothing a king would recognise as a bed. His home held little, and what it held was plain.</p><p>The lecture dwells on this contrast on purpose. The highest rank among men came with the humblest way of living. A man raised above all creation slept on palm leaves. A man whose name Allah raised slept in a room that held almost nothing. The two facts belong together, and neither makes sense without the other.</p><p>Simplicity was not an accident of his life, and it was not a show. It was the way he chose to live, day after day. The man who carried the final message carried almost nothing else — and that, the lecture says, is part of the message itself.</p></section>
+<section class="rpage" data-day="2" data-page="6" data-kind="story" data-title="Generosity and Tenderness"><p class="part">Day 2 · The Beginning</p><h2>Generosity and Tenderness</h2><p>His generosity and his tenderness are told through the people around him. ‘Umar, a man known for his strength, and Abu Bakr, his closest companion, both knew his generosity and his tenderness at first hand. And then there is Zahir, a young man from the desert whom the Prophet loved — not a chief, not a scholar, but a young man whose company he sought out and whose presence he cherished.</p><p>The lecture tells these stories together for a reason. Generosity is not only about giving things. It is about giving attention, giving time, giving a young man from the desert the feeling that he matters. The Prophet gave all of it freely, to the great and to the small alike.</p><p>That is what his Companions remembered most. Not only a beautiful face, but a tenderness that reached everyone — the strong and the weak, the old friend and the young stranger — with nothing held back.</p></section>
+<section class="rpage" data-day="2" data-page="7" data-kind="story" data-title="My Ummah, My Ummah"><p class="part">Day 2 · The Beginning</p><h2>My Ummah, My Ummah</h2><p>Above all, the lecture stresses his overwhelming concern for his community. One day he recited the words of Ibrahim, praying for his people, and the words of ‘Isa, pleading for his. Then he raised his hands and cried out, “O Allah, my ummah, my ummah!” — and he wept.</p><p>Allah sent Jibril to ask him why he wept. The Prophet told him: it was his ummah, the people who would follow him, the people he had never met and never would meet, whose fate weighed on his heart. And Allah sent Jibril back with a promise: “We will please you concerning your ummah, and We will not displease you.”</p><p>He wept for people who had not yet been born. He carried them in his prayers before they existed, and his tears were for their guidance, their forgiveness, and their safety. His concern was not for his own comfort or his own rank. It was for his ummah — for the community that would follow him, in his own time and in every time after it, until the end.</p></section>
+<section class="rpage" data-day="2" data-page="8" data-kind="story" data-title="With Those You Love"><p class="part">Day 2 · The Beginning</p><h2>With Those You Love</h2><p>The episode closes where it must: with love. A man came to the Prophet and asked him, “When is the Hour?” The Prophet asked him in return, “What have you prepared for it?” The man answered, “Nothing — except that I love Allah and His Messenger.” And the Prophet said, “You will be with those whom you love.”</p><p>Anas, who reported this, said that nothing had ever made the Companions as happy as those words. He himself said, “I love the Prophet, and Abu Bakr, and ‘Umar, and I hope to be with them because of my love for them, even though my deeds are not like theirs.”</p><p>That is the promise this day ends on. Love is not a feeling that stays in the heart. It is a road: to love him is to follow him, and to follow him is to be with him. The Qur’an says the same — and the next page carries its words.</p></section>
+<section class="rpage" data-day="2" data-page="9" data-kind="verse" data-title="Surah Ali 'Imran 3:31"><p class="part">Day 2 · A verse</p><div class="verse-card"><span class="ar" dir="rtl">قُلْ إِن كُنتُمْ تُحِبُّونَ ٱللَّهَ فَٱتَّبِعُونِى يُحْبِبْكُمُ ٱللَّهُ وَيَغْفِرْ لَكُمْ ذُنُوبَكُمْ ۗ وَٱللَّهُ غَفُورٌ رَّحِيمٌ</span><div class="en">Say, ˹O Prophet,˺ “If you ˹sincerely˺ love Allah, then follow me; Allah will love you and forgive your sins. For Allah is All-Forgiving, Most Merciful.”</div><div class="ref">Surah Ali 'Imran 3:31 · Khattab, <i>The Clear Quran</i></div></div><p class="verse-note">Love of Allah is proved by following him — and the reward is Allah’s love and forgiveness.</p></section>
+<section class="rpage" data-day="2" data-page="10" data-kind="verse" data-title="Surah An-Najm 53:3-4"><p class="part">Day 2 · A verse</p><div class="verse-card"><span class="ar" dir="rtl">وَمَا يَنطِقُ عَنِ ٱلْهَوَىٰٓ إِنْ هُوَ إِلَّا وَحْىٌ يُوحَىٰ</span><div class="en">"Nor does he speak of his own whims. It is only a revelation sent down ˹to him˺."</div><div class="ref">Surah An-Najm 53:3-4 · Khattab, <i>The Clear Quran</i></div></div><p class="verse-note">He spoke only what was revealed to him — and that is why his words can be trusted.</p></section>
+<section class="rpage" data-day="2" data-page="11" data-kind="reflection" data-title="He Spoke Only What Was Revealed"><p class="part">Day 2 · Reflection</p><h2>He Spoke Only What Was Revealed</h2><p>The prophets did not speak from themselves. The Qur’an says he did not speak from his own desire — what he spoke was revelation sent down to him. When the Prophet was asked about the essentials of belief, he would wait. He would not answer from his own opinion, but wait for revelation to come.</p><p>When the polytheists asked him to alter the Qur’an, he answered as God instructed him: it was not for him to alter it of his own accord. He followed nothing except what was revealed to him. That is what total dependence on revelation means. He did not invent, adjust, or soften the message to suit his audience. He submitted himself wholly to God, and carried out his mission only because God commanded it.</p><p>When threats and seductive offers came, his answer was the same: “If you were even to put the sun in my right hand, and the moon in the left, I will never give up preaching my cause.” He knew the Qur’an is the Word of God — so he bore every hardship and every opposition, and never changed a word of it.</p><p class="reflect-q">When you are pressed to soften what you believe, what would it mean to answer only with what has been revealed?</p></section>
+<section class="rpage" data-day="2" data-page="12" data-kind="reflection" data-title="The Trustworthy Who Asked for No Wage"><p class="part">Day 2 · Reflection</p><h2>The Trustworthy Who Asked for No Wage</h2><p>The prophets were known for two things together: they were completely trustworthy, and they asked no wage for their work. Five times in Surah ash-Shu‘ara the same words are repeated: “I am truly a trustworthy messenger to you… I do not ask you for any reward for this ˹message˺. My reward is only from the Lord of all worlds.”</p><p>Among his own people, the Prophet was famous for his trustworthiness even before he announced his prophethood. They called him al-Amin — the Trustworthy. Like the prophets before him, he asked for nothing in return for calling people to God.</p><p>The prophets never thought of material gain, or even of Paradise itself. They strove only for God’s good pleasure, and to see humanity guided to the truth. The chapter pictures mountains of gold running beside him in heaps — and he refused them. Given the choice between being a prophet-king and a prophet-servant, he chose to be a servant: hungry one day and patient, full the next day and grateful.</p><p class="reflect-q">He was called al-Amin before he was called a prophet. What does your trustworthiness say about you before you say a word?</p></section>
+<section class="rpage" data-day="2" data-page="13" data-kind="reflection" data-title="Sincerity Without Show"><p class="part">Day 2 · Reflection</p><h2>Sincerity Without Show</h2><p>Sincerity, the chapter says, means purity of intention: to do everything solely for the sake of God. The Qur’an commands it — to serve God, making the religion sincerely His — and names it as the foremost attribute of the prophets. Moses is described in the Book as a chosen man, a messenger and a prophet.</p><p>We worship God only because we are His servants and He has told us to do so, seeking His approval and His reward in the Hereafter. And the Prophet worshipped so sincerely that people said of him: no one can remain as humble as he was at the beginning of his quest after reaching its height — Muhammad was the exception.</p><p>On the day he entered Makka in triumph, he was the same as when he had humbly begun his mission. He rode in such deep submission before God that his forehead touched his mount’s pack-saddle, taking refuge in God from becoming a tyrannical, haughty conqueror. His one intention was to please God — to worship Him as if seeing Him, knowing that even when we do not see Him, He sees us.</p><p class="reflect-q">He was the same in triumph as he was at the beginning. What would stay the same in you if everything you hoped for came true?</p></section>
+<section class="rpage" data-day="2" data-page="14" data-kind="reflection" data-title="Wisdom and Kindness in the Call"><p class="part">Day 2 · Reflection</p><h2>Wisdom and Kindness in the Call</h2><p>The prophets called people to God’s way with wisdom and fair exhortation. They never resorted to demagogy or to clever argument for its own sake, but acted and spoke with wisdom. God ordered His last Messenger: “Invite ˹all˺ to the Way of your Lord with wisdom and kind advice, and only debate with them in the best manner.”</p><p>People, the chapter says, are more than just minds or hearts. We are complex beings — mind, intellect, heart, and soul — and every faculty needs its satisfaction. The prophets spoke to all of them at once. Those they taught gained a certainty that could not be shaken, and they were fed continually with divine revelation.</p><p>And they did not only speak. They combined speech with action, knowledge with practice, and action with contemplation. Their teaching was a whole life, not a lecture: they recited God’s signs, purified their people, taught them the Book and wisdom, and taught them what they did not know. That is the model of the call: wisdom, kindness, and a life that matches the words.</p><p class="reflect-q">He addressed the mind, the heart, and the soul together. Which of yours is hardest to reach — and what would speak to it?</p></section>
+<section class="rpage" data-day="2" data-page="15" data-kind="check" data-title="Check"><p class="part">Day 2 · Check</p><div class="quiz"><div class="q">According to Surah Ali ‘Imran 3:31, what does Allah promise those who follow the Prophet?</div><button class="opt" type="button" data-correct="false">Wealth and victory in this world</button><button class="opt" type="button" data-correct="false">A long life without hardship</button><button class="opt" type="button" data-correct="true">Allah will love you and forgive your sins</button><div class="feedback" data-good="Correct — “Allah will love you and forgive your sins.” That is the promise tied to following him." data-bad="Not quite — read the verse again: the promise is about Allah’s love and forgiveness. Try again."></div></div></section>
+<section class="rpage" data-day="2" data-page="16" data-kind="sources" data-title="Sources"><p class="part">Day 2 · Sources</p><h2>Sources</h2><p class="src-note"><b>Qur'an</b> (Khattab, <i>The Clear Quran</i>, 2022): 3:31; 53:3-4; 10:15; 26:107-109; 98:5; 19:51; 16:125; 2:151.</p><p class="src-note"><b>Hadith:</b> Sahih al-Bukhari 3688 (Anas ibn Malik — “You will be with those whom you love”); Sahih Muslim 202 (‘Abdullah ibn ‘Amr ibn al-‘As — his weeping for his ummah and Jibril being sent).</p></section>
+
+<section class="rpage" data-day="3" data-page="1" data-kind="story" data-title="Walking in His Footsteps"><p class="part">Day 3 · The Beginning</p><h2>Walking in His Footsteps</h2><p>Before the life story begins, the lecture stops to ask a simple question: what is the Seerah? The word comes from the verb sara, to travel or to journey. Studying a person's biography, the lecture explains, is like walking in that person's footsteps — you follow the road they walked, step by step, and see the world as they saw it.</p><p>After the Prophet came, Muslim scholars used the word almost exclusively for his life. So the Seerah is not a history book in the ordinary sense. It is a journey, and the reader is a traveller. You do not read it to collect facts about a distant man. You read it to walk where he walked, and to learn the road by walking it.</p><p>That is why this whole series is built the way it is: not as a list of dates, but as a journey through a life, one day at a time.</p></section>
+
+<section class="rpage" data-day="3" data-page="2" data-kind="story" data-title="Why Study It: An Example and a Love"><p class="part">Day 3 · The Beginning</p><h2>Why Study It: An Example and a Love</h2><p>The lecture gives eight benefits of studying the Seerah, and the first two are the foundation of all the rest. First, Allah commands us to take him as an example. The Qur'an says so plainly: “Indeed, in the Messenger of Allah you have an excellent example for whoever has hope in Allah and the Last Day, and remembers Allah often.” You cannot follow an example you do not know, and the Seerah is how you come to know it.</p><p>Second, studying his life is the best way to increase love for him — and love for him is itself a sign of love. The more you know of a person, the more you can love them. When you see his patience, his generosity, his tenderness, and his concern for his community, love grows on its own. It is not forced. It follows knowledge the way a shadow follows a body.</p><p>These two benefits belong together: we study him so that we can love him, and we love him so that we will follow him.</p></section>
+
+<section class="rpage" data-day="3" data-page="3" data-kind="story" data-title="Why Study It: The Qur'an Opens Up"><p class="part">Day 3 · The Beginning</p><h2>Why Study It: The Qur'an Opens Up</h2><p>The third benefit is that the Seerah makes the Qur'an understandable. So many verses only open up when you know the moment they came down. Surah ad-Duha is the lecture's example: it reads differently once you know the story behind it — the pause in revelation, the waiting, and then the reassurance that your Lord has not abandoned you. Without the story, the words are beautiful. With the story, they are alive.</p><p>The fourth benefit is hope. The stories of the earlier prophets strengthened the Prophet himself in his hardest hours. When he was mocked, opposed, and boycotted, Allah recited to him the stories of the messengers before him, to steady his heart. If those stories could steady the heart of the Prophet, his own story can steady ours. That is what the Seerah does: it takes the hope that carried him through his trials and hands it to us for ours.</p></section>
+
+<section class="rpage" data-day="3" data-page="4" data-kind="story" data-title="Why Study It: A Miracle, a Method, a Generation"><p class="part">Day 3 · The Beginning</p><h2>Why Study It: A Miracle, a Method, a Generation</h2><p>The last four benefits complete the picture. Fifth, his whole life is itself a miracle. Not one event in it, but the life as a whole — an unlettered man who changed the world, raised a community from nothing, and left a legacy that still grows. Read from beginning to end, the life is its own proof.</p><p>Sixth, the Seerah lays out a methodology for reviving the ummah. It shows how a community was built from the ground up: how the message was carried, how people were trained, how a society was formed. Anyone who wants to revive this community today has the blueprint in his life.</p><p>Seventh, it introduces the best generation, the Companions — the men and women who lived with him, learned from him, and carried his message to the world. And eighth, it equips Muslims to defend his honour against accusations, because you can only answer a charge against a man you truly know.</p></section>
+
+<section class="rpage" data-day="3" data-page="5" data-kind="check" data-title="Check"><p class="part">Day 3 · Check</p><div class="quiz"><div class="q">Why does studying the Seerah help us understand the Qur'an?</div><button class="opt" type="button" data-correct="false">Because the Qur'an was revealed all at once</button><button class="opt" type="button" data-correct="true">Because many verses only open up when you know the moment they came down</button><button class="opt" type="button" data-correct="false">Because the Seerah replaces the Qur'an</button><div class="feedback" data-good="Correct — Surah ad-Duha is the example: it comes alive once you know the story behind it." data-bad="Not quite — think of Surah ad-Duha and the story behind it. Try again."></div></div></section>
+
+<section class="rpage" data-day="3" data-page="6" data-kind="story" data-title="Where the Seerah Comes From"><p class="part">Day 3 · The Beginning</p><h2>Where the Seerah Comes From</h2><p>Where does the Seerah come from? The lecture names three sources, in order. The Qur'an comes first. It touches on almost every major incident of his life — including events before his birth, such as the people of the Elephant, whom Allah destroyed while his mother was still carrying him. The Qur'an is not a biography, but no biography of him can be written without it.</p><p>Hadith comes second, because every hadith is a snapshot of the Seerah — a moment of his life preserved in words. A saying, a gesture, a ruling, a smile: each one is a frame from the film of his life. Put the frames together, and the life moves.</p><p>Books written specifically on the Seerah come third, built on the first two. They gather what the Qur'an and the hadith preserve, arrange it in order, and fill in the setting. That is the order the scholars kept: Qur'an first, hadith second, books of Seerah third.</p></section>
+
+<section class="rpage" data-day="3" data-page="7" data-kind="story" data-title="The First Writers of the Seerah"><p class="part">Day 3 · The Beginning</p><h2>The First Writers of the Seerah</h2><p>The lecture then traces the early writers who first recorded the life. 'Urwa ibn az-Zubayr, Aban ibn 'Uthman, and Ibn Shihab az-Zuhri were among the first. They were close to the generation that had seen the Prophet, and they began writing down what had until then been carried by memory and word of mouth.</p><p>Then came Muhammad ibn Ishaq, born around 85H and died in 150H. He did what no one before him had done: he gathered everything — the campaigns, the treaties, the journeys, the sayings — and arranged it all in chronological order, with chains of narration showing where each report came from. His work became the foundation on which almost every later Seerah was built.</p><p>After him came Ibn Hisham, who died in 213H. He abridged Ibn Ishaq's great work to about a half or a third of its size, trimming what he judged less reliable or less relevant. It is largely through Ibn Hisham's abridgement that the Seerah reached us — the long book made short enough to survive.</p></section>
+
+<section class="rpage" data-day="3" data-page="8" data-kind="story" data-title="The World He Was Sent To"><p class="part">Day 3 · The Beginning</p><h2>The World He Was Sent To</h2><p>Finally, the lecture sets the scene: the Arab world into which the Prophet was born. The Arabs traced themselves to two great lines. Qahtan, in the south, in Yemen, were the "pure" Arabs. Adnan, descended from Isma'il, were the Arabized Arabs of the north — and it was from Adnan that the Prophet came, through Quraysh and Banu Hashim.</p><p>The lecture also names the Nabataeans, the Arab kingdom of the north. They are part of the background too: Arabia was not a closed desert, but a land of trade routes, kingdoms, and tribes in constant movement.</p><p>These were the tribes among whom he was sent — a people of poets and traders, of tribal pride and fierce loyalty, of idols and old memories of Ibrahim. To know the Seerah, you must first know them. Tomorrow, the story turns to Arabia itself, and to the religion of Ibrahim that it had almost forgotten.</p></section>
+
+<section class="rpage" data-day="3" data-page="9" data-kind="verse" data-title="Surah Al-Ahzab 33:21"><p class="part">Day 3 · A verse</p><div class="verse-card"><span class="ar" dir="rtl">لَّقَدْ كَانَ لَكُمْ فِى رَسُولِ ٱللَّهِ أُسْوَةٌ حَسَنَةٌ لِّمَن كَانَ يَرْجُوا۟ ٱللَّهَ وَٱلْيَوْمَ ٱلْـَٔاخِرَ وَذَكَرَ ٱللَّهَ كَثِيرًا</span><div class="en">"Indeed, in the Messenger of Allah you have an excellent example for whoever has hope in Allah and the Last Day, and remembers Allah often."</div><div class="ref">Surah Al-Ahzab 33:21 · Khattab, <i>The Clear Quran</i></div></div><p class="verse-note">This is the command behind the whole day: study his life so that you can follow it.</p></section>
+
+<section class="rpage" data-day="3" data-page="10" data-kind="verse" data-title="Surah Ad-Duha 93:3"><p class="part">Day 3 · A verse</p><div class="verse-card"><span class="ar" dir="rtl">مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ</span><div class="en">"Your Lord ˹O Prophet˺ has not abandoned you, nor has He become hateful ˹of you˺."</div><div class="ref">Surah Ad-Duha 93:3 · Khattab, <i>The Clear Quran</i></div></div><p class="verse-note">Surah ad-Duha reads differently once you know the story behind it — the verse itself is the proof.</p></section>
+
+<section class="rpage" data-day="3" data-page="11" data-kind="verse" data-title="Surah Hud 11:120"><p class="part">Day 3 · A verse</p><div class="verse-card"><span class="ar" dir="rtl">وَكُلًّا نَّقُصُّ عَلَيْكَ مِنْ أَنۢبَآءِ ٱلرُّسُلِ مَا نُثَبِّتُ بِهِۦ فُؤَادَكَ ۚ وَجَآءَكَ فِى هَـٰذِهِ ٱلْحَقُّ وَمَوْعِظَةٌ وَذِكْرَىٰ لِلْمُؤْمِنِينَ</span><div class="en">"And We relate to you ˹O Prophet˺ the stories of the messengers to reassure your heart. And there has come to you in this ˹sûrah˺ the truth, a warning ˹to the disbelievers˺, and a reminder to the believers."</div><div class="ref">Surah Hud 11:120 · Khattab, <i>The Clear Quran</i></div></div><p class="verse-note">The stories of the prophets steadied his heart — and his story can steady ours.</p></section>
+
+<section class="rpage" data-day="3" data-page="12" data-kind="reflection" data-title="Sent to Guide Us to Serve God"><p class="part">Day 3 · Reflection</p><h2>Sent to Guide Us to Serve God</h2><p>Why are prophets sent at all? The chapter's first answer is simple: to guide people to the service of God. We were not created only to eat, drink, and reproduce. Those are natural needs, but our main purpose is to recognize God and serve Him. That is why the Qur'an says, "I did not create jinn and humans except to worship Me" (51:56), and why every messenger was told the same thing: "There is no god ˹worthy of worship˺ except Me, so worship Me ˹alone˺.” (21:25). Every nation received a messenger with the same call — serve God, and turn away from all false gods (16:36).</p><p>God sent messengers to guide people to the truth and purify them of sin. The prophets purified souls so they could become mirrors for God to manifest Himself in — minds cannot comprehend Him; only the heart can grasp Him. He left us the Qur'an and his Sunna to show us how to live for that purpose.</p><p class="reflect-q">If your main purpose is to know and serve God, what in your day is pulling you away from it — and what is pulling you toward it?</p></section>
+
+<section class="rpage" data-day="3" data-page="13" data-kind="reflection" data-title="Sent as Examples to Follow"><p class="part">Day 3 · Reflection</p><h2>Sent as Examples to Follow</h2><p>Prophets were not sent only to teach with words. They were sent to serve as examples who must be followed consciously. After mentioning the prophets in Surat al-An'am, God told His last Messenger, "These ˹prophets˺ were ˹rightly˺ guided by Allah, so follow their guidance.” (6:90). And we are told, plainly, to follow Muhammad's example: "Indeed, in the Messenger of Allah you have an excellent example for whoever has hope in Allah and the Last Day, and remembers Allah often.” (33:21).</p><p>God's Messenger is our leader. Just as we pray as he prayed, we must strive to live as he lived. The chapter points to the first three generations, who followed him strictly and were granted great victories throughout the world. They did not admire him from a distance. They copied him — in prayer, in conduct, in character — and the copying changed them.</p><p class="reflect-q">An example is only useful if you copy it. What is one thing from his life you could copy this week, in a small and concrete way?</p></section>
+
+<section class="rpage" data-day="3" data-page="14" data-kind="reflection" data-title="Sent to Establish Balance"><p class="part">Day 3 · Reflection</p><h2>Sent to Establish Balance</h2><p>All prophets came to establish balance — between the material and the spiritual, between reason and soul, between this world and the next, between indulgence and abstinence. At a time when some people lived in monasteries and others drowned in luxury, the Prophet came with the Qur'an's instruction: "Rather, seek the ˹reward˺ of the Hereafter by means of what Allah has granted you, without forgetting your share of this world.” (28:77).</p><p>We should declare the blessings God has given us in gratitude (93:11) — yet never forget we will be questioned about every blessing we enjoy (102:8). The Prophet pressed this balance so deeply into his Companions' hearts that it showed in their lives. Once, breaking his fast in Ramadan, Abu Bakr was offered a glass of cold water. He took one sip, then burst into tears and stopped: he feared the world was tempting him with a glass of cold water — the same world that had once appeared to the Prophet in its pomp and been pushed away.</p><p class="reflect-q">What is one blessing you enjoy every day without noticing — and how would you hold it with gratitude instead of letting it hold you?</p></section>
+
+<section class="rpage" data-day="3" data-page="15" data-kind="check" data-title="Check"><p class="part">Day 3 · Check</p><div class="quiz"><div class="q">According to 33:21, what has Allah given us in the Messenger of Allah?</div><button class="opt" type="button" data-correct="false">A king among men</button><button class="opt" type="button" data-correct="true">An excellent example to follow</button><button class="opt" type="button" data-correct="false">A historian of his people</button><div class="feedback" data-good="Correct — 'Indeed, in the Messenger of Allah you have an excellent example.'" data-bad="Not quite — read the verse again: what does Allah say we have in His Messenger? Try again."></div></div></section>
+
+<section class="rpage" data-day="3" data-page="16" data-kind="sources" data-title="Sources"><p class="part">Day 3 · Sources</p><h2>Sources</h2><p class="src-note"><b>Qur'an</b> (Khattab, <i>The Clear Quran</i>, 2022): 33:21; 93:3; 11:120; 105:1; 51:56; 21:25; 16:36; 6:90; 28:77; 93:11; 102:8.</p></section>
+
+
+    </div>
+    <div class="pagenav">
+      <button class="btn ghost" id="prevBtn" type="button">← Previous</button>
+      <button class="btn" id="nextBtn" type="button">Next →</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  The Messenger — the life of Prophet Muhammad ﷺ, from the introduction to just before the Battle of Badr · Qur'an translation: Dr. Mustafa Khattab, <i>The Clear Quran</i> (2022) · <a href="index.html">Home</a>
+</footer>
+
+<script>
+(function(){
+  var KEY = 'the-messenger-reader';
+
+  /* Day metadata: one day per lecture, in order. Days 1-3 built; the rest planned. */
+  var DAYS = [
+    {n:1,  title:'The One Allah Raised Above All Creation', part:'The Beginning'},
+    {n:2,  title:'His Appearance and His Character', part:'The Beginning'},
+    {n:3,  title:'What Is the Seerah, and Why Study It?', part:'The Beginning'},
+    {n:4,  title:'Arabia Before Islam', part:'Before the Light'},
+    {n:5,  title:'His Lineage', part:'Before the Light'},
+    {n:6,  title:'The Birth', part:'Before the Light'},
+    {n:7,  title:'Childhood: Halima and the Opening of the Chest', part:'Childhood & Youth'},
+    {n:8,  title:'Youth in Mecca', part:'Childhood & Youth'},
+    {n:9,  title:'The First Revelation', part:'The First Revelation'},
+    {n:10, title:'Waraqa and the Pause', part:'The First Revelation'},
+    {n:11, title:'Three Years of Private Da\'wah', part:'The First Revelation'},
+    {n:12, title:'Quraysh Push Back', part:'The Open Call'},
+    {n:13, title:'Three Questions and the Torture', part:'The Open Call'},
+    {n:14, title:'His Own Suffering and the First Hijra', part:'The Open Call'},
+    {n:15, title:'The Story of the Prostration', part:'Trials & Abyssinia'},
+    {n:16, title:'Ja\'far Before the Negus', part:'Trials & Abyssinia'},
+    {n:17, title:'Hamza, Umar, and the Boycott', part:'Trials & Abyssinia'},
+    {n:18, title:'The Year of Sorrow', part:'The Year of Sorrow'},
+    {n:19, title:'The Night Journey: The Ascent', part:'The Night Journey'},
+    {n:20, title:'The Night Journey: The Return', part:'The Night Journey'},
+    {n:21, title:'The Pledges of Aqaba', part:'Aqaba & the Hijra'},
+    {n:22, title:'The Decision to Leave Mecca', part:'Aqaba & the Hijra'},
+    {n:23, title:'The Hijra', part:'The Journey to Medina'},
+    {n:24, title:'Umm Ma\'bad and Why Medina', part:'The Journey to Medina'},
+    {n:25, title:'The Demographics of Medina', part:'Medina: A New Home'},
+    {n:26, title:'The Obligation of Hijra and the Prophet\'s House', part:'Medina: A New Home'},
+    {n:27, title:'Two Mosques and the First Call to Prayer', part:'Building Medina'},
+    {n:28, title:'The Ansar and Brotherhood', part:'Building Medina'},
+    {n:29, title:'The Treaty of Medina', part:'The Treaty of Medina'},
+    {n:30, title:'The Change of Qibla', part:'The Change of Qibla'},
+    {n:31, title:'Before Badr', part:'Before Badr'}
+  ];
+
+  var allPages = Array.prototype.slice.call(document.querySelectorAll('.rpage'));
+  var pagesByDay = {};
+  allPages.forEach(function(p){
+    var d = parseInt(p.getAttribute('data-day'), 10);
+    if(!pagesByDay[d]) pagesByDay[d] = [];
+    pagesByDay[d].push(p);
+  });
+  Object.keys(pagesByDay).forEach(function(d){
+    pagesByDay[d].sort(function(a, b){
+      return parseInt(a.getAttribute('data-page'), 10) - parseInt(b.getAttribute('data-page'), 10);
+    });
+  });
+
+  var dayList = document.getElementById('dayList');
+  var dayListItems = document.getElementById('dayListItems');
+  var dayReader = document.getElementById('dayReader');
+  var pageMenuList = document.getElementById('pageMenuList');
+  var pageMenuTitle = document.getElementById('pageMenuTitle');
+  var pageLabel = document.getElementById('pageLabel');
+  var pctLabel = document.getElementById('pctLabel');
+  var progressFill = document.getElementById('progressFill');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+
+  var curDay = null, curPage = 1;
+
+  function readState(){
+    try{
+      var s = JSON.parse(window.localStorage.getItem(KEY) || '{}');
+      if(!s || typeof s !== 'object') return {day:0, page:1, done:{}};
+      var done = (s.done && typeof s.done === 'object') ? s.done : {};
+      return {day: parseInt(s.day, 10) || 0, page: parseInt(s.page, 10) || 1, done: done};
+    }catch(e){ return {day:0, page:1, done:{}}; }
+  }
+  function saveState(state){
+    try{ window.localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+  }
+  var state = readState();
+
+  function dayPages(n){ return pagesByDay[n] || []; }
+  function donePages(n){
+    var d = state.done[String(n)];
+    return Array.isArray(d) ? d : [];
+  }
+  function totalPages(){
+    var t = 0;
+    Object.keys(pagesByDay).forEach(function(d){ t += pagesByDay[d].length; });
+    return t;
+  }
+  function totalDone(){
+    var t = 0;
+    Object.keys(state.done).forEach(function(d){ t += state.done[d].length; });
+    return t;
+  }
+
+  function renderDayList(){
+    dayListItems.innerHTML = '';
+    DAYS.forEach(function(day){
+      var pages = dayPages(day.n);
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'day-btn';
+      var num = document.createElement('span'); num.className = 'num'; num.textContent = 'Day ' + day.n;
+      var ttl = document.createElement('span'); ttl.className = 'ttl'; ttl.textContent = day.title;
+      var sub = document.createElement('small'); sub.textContent = day.part;
+      ttl.appendChild(sub);
+      b.appendChild(num); b.appendChild(ttl);
+      if(pages.length){
+        var done = donePages(day.n).length;
+        var pct = document.createElement('span'); pct.className = 'pct';
+        pct.textContent = done ? (done + '/' + pages.length + ' ✓') : (pages.length + ' pages');
+        b.appendChild(pct);
+        b.addEventListener('click', function(){ openDay(day.n, null); });
+      }else{
+        var soon = document.createElement('span'); soon.className = 'soon'; soon.textContent = 'Coming soon';
+        b.appendChild(soon);
+        b.disabled = true;
+      }
+      li.appendChild(b);
+      dayListItems.appendChild(li);
+    });
+    var tot = totalPages(), done = totalDone();
+    pctLabel.textContent = tot ? Math.round(done / tot * 100) + '% complete' : '';
+    progressFill.style.width = tot ? (done / tot * 100) + '%' : '0%';
+    pageLabel.textContent = tot ? (done + ' of ' + tot + ' pages complete — choose a day') : 'Choose a day to begin';
+  }
+
+  function buildPageMenu(n){
+    pageMenuList.innerHTML = '';
+    pageMenuTitle.textContent = 'Day ' + n + ' — ' + (DAYS[n-1] ? DAYS[n-1].title : '');
+    dayPages(n).forEach(function(p, i){
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      var num = document.createElement('span'); num.className = 'num'; num.textContent = (i + 1);
+      var kind = document.createElement('span'); kind.className = 'kind';
+      kind.textContent = (p.getAttribute('data-kind') || 'page');
+      var ttl = document.createElement('span'); ttl.className = 'ttl';
+      ttl.textContent = p.getAttribute('data-title') || ('Page ' + (i + 1));
+      var dot = document.createElement('span'); dot.className = 'dot';
+      dot.textContent = donePages(n).indexOf(i + 1) !== -1 ? '✓' : '';
+      b.appendChild(num); b.appendChild(kind); b.appendChild(ttl); b.appendChild(dot);
+      if(i + 1 === curPage) b.classList.add('current');
+      b.addEventListener('click', function(){ showPage(n, i + 1); window.scrollTo(0,0); });
+      li.appendChild(b);
+      pageMenuList.appendChild(li);
+    });
+  }
+
+  function renderProgress(){
+    var pages = dayPages(curDay);
+    var done = donePages(curDay).length;
+    pageLabel.textContent = 'Day ' + curDay + ' · Page ' + curPage + ' of ' + pages.length;
+    var tot = totalPages(), td = totalDone();
+    pctLabel.textContent = tot ? Math.round(td / tot * 100) + '% complete overall' : '';
+    progressFill.style.width = pages.length ? (done / pages.length * 100) + '%' : '0%';
+  }
+
+  function showPage(n, p){
+    curDay = n; curPage = p;
+    var pages = dayPages(n);
+    allPages.forEach(function(pg){ pg.classList.remove('active'); });
+    var active = pages[p - 1];
+    if(active) active.classList.add('active');
+    state.day = n; state.page = p; saveState(state);
+    prevBtn.disabled = (p === 1);
+    nextBtn.textContent = (p === pages.length) ? 'Back to all days →' : 'Next →';
+    renderProgress();
+    buildPageMenu(n);
+  }
+
+  function openDay(n, p){
+    dayList.hidden = true;
+    dayReader.hidden = false;
+    showPage(n, p || state.page && state.day === n ? state.page : 1);
+    window.scrollTo(0,0);
+  }
+  function showDayList(){
+    curDay = null;
+    dayReader.hidden = true;
+    dayList.hidden = false;
+    renderDayList();
+    window.scrollTo(0,0);
+  }
+
+  prevBtn.addEventListener('click', function(){
+    if(curPage > 1){ showPage(curDay, curPage - 1); window.scrollTo(0,0); }
+    else{ showDayList(); }
+  });
+  nextBtn.addEventListener('click', function(){
+    var pages = dayPages(curDay);
+    if(curPage < pages.length){ showPage(curDay, curPage + 1); window.scrollTo(0,0); }
+    else{ showDayList(); }
+  });
+
+  /* quizzes: correct answer marks the page done */
+  allPages.forEach(function(p){
+    var quiz = p.querySelector('.quiz');
+    if(!quiz) return;
+    var day = parseInt(p.getAttribute('data-day'), 10);
+    var pg = parseInt(p.getAttribute('data-page'), 10);
+    var feedback = quiz.querySelector('.feedback');
+    var opts = quiz.querySelectorAll('.opt');
+    var doneNote = document.createElement('div');
+    doneNote.className = 'done-note';
+    doneNote.textContent = '✓ Page complete.';
+    quiz.appendChild(doneNote);
+    function markDone(){
+      doneNote.classList.add('show');
+      var key = String(day);
+      if(!state.done[key]) state.done[key] = [];
+      if(state.done[key].indexOf(pg) === -1){ state.done[key].push(pg); saveState(state); }
+      if(curDay === day){ renderProgress(); buildPageMenu(day); }
+    }
+    if(donePages(day).indexOf(pg) !== -1){
+      doneNote.classList.add('show');
+      opts.forEach(function(o){ o.disabled = true; if(o.getAttribute('data-correct') === 'true') o.classList.add('correct'); });
+      if(feedback){ feedback.textContent = 'Already answered — page complete.'; feedback.className = 'feedback show good'; }
+    }
+    opts.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(btn.getAttribute('data-correct') === 'true'){
+          btn.classList.add('correct');
+          if(feedback){ feedback.textContent = feedback.getAttribute('data-good') || 'Correct.'; feedback.className = 'feedback show good'; }
+          opts.forEach(function(o){ o.disabled = true; });
+          markDone();
+        }else{
+          btn.classList.add('wrong');
+          btn.disabled = true;
+          if(feedback){ feedback.textContent = feedback.getAttribute('data-bad') || 'Not quite — try another answer.'; feedback.className = 'feedback show bad'; }
+        }
+      });
+    });
+  });
+
+  /* swipe within a day */
+  var touchX = null, touchY = null;
+  document.addEventListener('touchstart', function(e){
+    touchX = e.changedTouches[0].clientX; touchY = e.changedTouches[0].clientY;
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if(touchX === null || curDay === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    var dy = e.changedTouches[0].clientY - touchY;
+    touchX = null; touchY = null;
+    if(Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5){
+      if(dx < 0){ nextBtn.click(); }
+      else{ prevBtn.click(); }
+    }
+  }, {passive:true});
+
+  document.getElementById('allDaysLink').addEventListener('click', function(e){
+    e.preventDefault(); showDayList();
+  });
+  document.getElementById('resetProgress').addEventListener('click', function(){
+    if(window.confirm('Start the reader again from the beginning?')){
+      state = {day:0, page:1, done:{}};
+      saveState(state);
+      showDayList();
+    }
+  });
+
+  /* resume: if a day was in progress, open it; otherwise show the list */
+  if(state.day && dayPages(state.day).length){
+    renderDayList();
+    openDay(state.day, null);
+  }else{
+    renderDayList();
+  }
+})();
+</script>
+</body>
+</html>
