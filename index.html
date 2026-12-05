@@ -6,12 +6,12 @@
 <title>The Messenger — The Life of Prophet Muhammad ﷺ, One Day at a Time</title>
 <meta name="description" content="The Messenger — the life of Prophet Muhammad, peace be upon him, as a 365-day interactive micro-learning series for adults. One short episode a day, in 12 sections. Qur'an in Khattab's The Clear Quran; Seerah from Yasir Qadhi's series; reflection from Gülen's Sonsuz Nur.">
 <style>
-/* Lean page in the style of Mizan: warm beige, gold-brown accents,
-   serif headings, clean panels, generous whitespace. */
+/* Mizan-lean: warm beige, gold-brown accents, serif headings, clean panels. */
 :root{
   --bg:#f7f2e8; --bg2:#f3ecdc; --panel:#fffdf7; --panel2:#f3ecdc;
   --ink:#2b2118; --muted:#5d5142; --faint:#6b5d49;
-  --gold:#8a6d1f; --gold-text:#7a5c00;
+  --gold:#8a6d1f; --gold-text:#7a5c00; --gold-dim:#a68a3c;
+  --green:#166b2d;
   --line:#ddd2bd; --chip:#efe6d0;
 }
 *{box-sizing:border-box}
@@ -23,7 +23,6 @@ a{color:var(--gold-text)}
 .ar{font-family:"Traditional Arabic","Amiri","Scheherazade New",serif;
   font-size:1.25em;direction:rtl}
 
-/* header: one line, no marketing copy */
 .research-head{background:var(--bg2);border-bottom:1px solid var(--line);
   padding:18px 20px 14px}
 .research-head-inner{max-width:1060px;margin:0 auto}
@@ -31,41 +30,98 @@ a{color:var(--gold-text)}
   font-family:Georgia,"Times New Roman",serif}
 .meta-line{color:var(--muted);font-size:.9rem;margin:6px 0 8px}
 
-/* humble intro */
-.intro{font-family:Georgia,"Times New Roman",serif;font-size:1.06rem;line-height:1.6;
-  color:#3d3222;background:var(--panel2);border-left:4px solid var(--gold);
-  border-radius:0 10px 10px 0;padding:16px 20px;margin:22px 0 0}
+/* progress strip */
+.progress-strip{max-width:1060px;margin:0 auto;padding:16px 20px 0;
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ring{position:relative;width:84px;height:84px;flex:0 0 auto}
+.ring svg{transform:rotate(-90deg)}
+.ring .ring-bg{fill:none;stroke:var(--line);stroke-width:7}
+.ring .ring-fg{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round;
+  transition:stroke-dashoffset .6s ease}
+.ring .ring-label{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;line-height:1.15}
+.ring .ring-label b{font-size:1.05rem;color:var(--ink)}
+.ring .ring-label span{font-size:.68rem;color:var(--faint)}
+.progress-text{flex:1;min-width:220px}
+.progress-text .big{font-family:Georgia,"Times New Roman",serif;font-size:1.25rem}
+.progress-text .sub{color:var(--muted);font-size:.92rem;margin-top:2px}
+.bar{height:6px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--gold);width:0%;transition:width .6s ease}
+.reset-link{background:none;border:none;color:var(--faint);font-size:.85rem;
+  cursor:pointer;text-decoration:underline;padding:4px 0}
 
-/* tabs */
 .tabs{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;
   max-width:1060px;margin:0 auto;padding:12px 20px;
   background:var(--bg);border-bottom:1px solid var(--line)}
 .tab{background:var(--chip);color:var(--muted);border:1px solid var(--line);
   border-radius:999px;padding:8px 16px;font-size:.92rem;cursor:pointer;text-decoration:none}
 .tab:hover{color:var(--ink)}
+.tab.active{background:var(--gold);color:#fffdf7;border-color:var(--gold);font-weight:700}
 
 main{max-width:1060px;margin:0 auto;padding:8px 20px 40px}
 section{scroll-margin-top:110px}
 h2{font-family:Georgia,"Times New Roman",serif;font-size:1.7rem;margin:26px 0 6px}
 h3{font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;margin:26px 0 4px}
 p.lede{color:var(--muted);max-width:820px}
-
-/* clean table, like Mizan's findings table */
-.table-scroll{overflow-x:auto}
-.data-table{width:100%;border-collapse:collapse;background:var(--panel);
-  border:1px solid var(--line);border-radius:10px;overflow:hidden;
-  font-size:.9rem;margin:14px 0}
-.data-table th,.data-table td{padding:10px 12px;text-align:left;vertical-align:top;
-  border-bottom:1px solid var(--line)}
-.data-table thead th{background:var(--panel2);color:var(--muted);
-  font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
-.data-table tbody tr:last-child th,.data-table tbody tr:last-child td{border-bottom:none}
-.data-table tbody tr:hover{background:rgba(122,92,0,.05)}
-.data-table td.num{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums;
-  color:var(--gold-text);text-align:right}
-.data-table td b{font-size:.95rem}
-
+.intro{font-family:Georgia,"Times New Roman",serif;font-size:1.06rem;line-height:1.6;
+  color:#3d3222;background:var(--panel2);border-left:4px solid var(--gold);
+  border-radius:0 10px 10px 0;padding:16px 20px;margin:22px 0 0}
 .note{color:#8a5a00;font-size:.9rem;font-weight:700}
+
+/* timeline */
+.timeline{list-style:none;margin:18px 0 0;padding:0 0 0 22px;position:relative}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-item{position:relative;margin-bottom:12px}
+.tl-item::before{content:"";position:absolute;left:-22px;top:18px;width:12px;height:12px;
+  border-radius:50%;background:var(--bg);border:3px solid var(--gold-dim)}
+.tl-item.open::before{background:var(--gold);border-color:var(--gold)}
+.tl-head{width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:12px 16px;cursor:pointer;font-size:1rem;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tl-head:hover{border-color:var(--gold-dim)}
+.tl-head b{font-family:Georgia,"Times New Roman",serif;font-size:1.05rem}
+.tl-head .days{white-space:nowrap;color:var(--gold-text);font-weight:700;
+  font-variant-numeric:tabular-nums;font-size:.9rem}
+.tl-head .chev{color:var(--faint);font-size:.85rem;flex:0 0 auto}
+.tl-body{display:none;background:var(--panel);border:1px solid var(--line);
+  border-top:none;border-radius:0 0 10px 10px;padding:14px 16px;margin-top:-8px}
+.tl-item.open .tl-body{display:block}
+.tl-body p{margin:0 0 8px;color:var(--muted)}
+.tl-body p b{color:var(--ink)}
+.status{display:inline-block;font-size:.82rem;font-weight:700;border-radius:999px;
+  padding:3px 10px;margin-top:4px}
+.status.first{background:#e6f0e6;color:var(--green)}
+.status.locked{background:var(--chip);color:var(--faint)}
+
+/* try-a-day card */
+.day-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:20px;margin:18px 0}
+.day-card h3{margin-top:0}
+.day-card .label{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--gold-text);font-weight:700}
+.verse-card{background:var(--panel2);border-left:4px solid var(--gold);
+  border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0}
+.verse-card .ar{font-size:1.5rem;line-height:1.9;display:block;margin-bottom:8px}
+.verse-card .en{font-family:Georgia,"Times New Roman",serif;font-size:1.05rem}
+.verse-card .ref{color:var(--muted);font-size:.88rem;margin-top:6px}
+.quiz{margin-top:18px}
+.quiz .q{font-weight:700;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:var(--panel);
+  border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin-bottom:8px;
+  font-size:1rem;color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--gold-dim)}
+.opt.correct{border-color:var(--green);background:#e6f0e6}
+.opt.wrong{border-color:#b3261e;background:#fdecea}
+.opt:disabled{cursor:default;opacity:.85}
+.feedback{margin-top:10px;font-weight:700;display:none}
+.feedback.show{display:block}
+.feedback.good{color:var(--green)}
+.feedback.bad{color:#b3261e}
+.done-note{display:none;background:#e6f0e6;border:1px solid var(--green);
+  border-radius:10px;padding:12px 16px;margin-top:14px;color:var(--ink)}
+.done-note.show{display:block}
+.src-note{color:var(--faint);font-size:.88rem;margin-top:14px}
+
 footer{max-width:1060px;margin:0 auto;padding:0 20px 40px;color:var(--faint);font-size:.85rem}
 </style>
 </head>
@@ -77,9 +133,27 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 40px;color:var(--faint);fon
   </div>
 </header>
 
+<div class="progress-strip" aria-label="Your progress">
+  <div class="ring">
+    <svg width="84" height="84" viewBox="0 0 84 84">
+      <circle class="ring-bg" cx="42" cy="42" r="36"></circle>
+      <circle class="ring-fg" id="ringFg" cx="42" cy="42" r="36"
+        stroke-dasharray="226.19" stroke-dashoffset="226.19"></circle>
+    </svg>
+    <div class="ring-label"><b id="ringPct">0%</b><span>of 365</span></div>
+  </div>
+  <div class="progress-text">
+    <div class="big" id="progressTitle">Day 0 of 365</div>
+    <div class="sub" id="progressSub">Your journey has not started yet. Try a day below — finishing it marks Day 1 complete.</div>
+    <div class="bar"><i id="progressBar"></i></div>
+    <button class="reset-link" id="resetProgress" type="button">Reset my progress</button>
+  </div>
+</div>
+
 <nav class="tabs" aria-label="Sections">
-  <a class="tab" href="#about">About the project</a>
-  <a class="tab" href="#journey">The journey</a>
+  <a class="tab" href="#about">About</a>
+  <a class="tab" href="#journey">The Journey</a>
+  <a class="tab" href="#try">Try a Day</a>
   <a class="tab" href="#sources">Sources</a>
 </nav>
 
@@ -94,38 +168,142 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 40px;color:var(--faint);fon
     <h3>How it works</h3>
     <p class="lede">Each episode is one card. You read the story, tap through the verse and the reflection, and answer one short question. Your place is saved in your browser, and the day counter moves from Day 1 to Day 365. Nothing is uploaded or stored anywhere else.</p>
     <p class="lede">The series is being built section by section, in order. Section 1 opens first; the next section opens when the one before it is complete and checked.</p>
-    <p class="note">Day 1 — coming soon. The first episodes are being built from the first Yasir Qadhi transcript.</p>
   </section>
 
   <section id="journey">
-    <h2>The journey — 12 sections</h2>
-    <p class="lede">365 days, in 12 sections of about 30 days each.</p>
-    <div class="table-scroll">
-    <table class="data-table">
-      <thead><tr><th>Section</th><th>What it covers</th><th>Days</th></tr></thead>
-      <tbody>
-        <tr><td><b>1. Before the Light</b></td><td>Arabia, ancestry, the Year of the Elephant</td><td class="num">~30</td></tr>
-        <tr><td><b>2. Childhood &amp; Youth</b></td><td>Halima, the orphan, the merchant</td><td class="num">~30</td></tr>
-        <tr><td><b>3. The First Revelation</b></td><td>Hira, Khadija, Waraqa</td><td class="num">~30</td></tr>
-        <tr><td><b>4. The Secret Call</b></td><td>The first Muslims</td><td class="num">~30</td></tr>
-        <tr><td><b>5. The Open Call &amp; Persecution</b></td><td>Makkah under pressure</td><td class="num">~30</td></tr>
-        <tr><td><b>6. The Year of Sorrow &amp; Ta'if</b></td><td>Loss, and the journey to Ta'if</td><td class="num">~30</td></tr>
-        <tr><td><b>7. The Hijrah</b></td><td>The journey to Madinah</td><td class="num">~30</td></tr>
-        <tr><td><b>8. Building Madinah</b></td><td>Brotherhood, mosque, charter</td><td class="num">~30</td></tr>
-        <tr><td><b>9. Badr &amp; Uhud</b></td><td>The first battles</td><td class="num">~30</td></tr>
-        <tr><td><b>10. The Trench, Hudaybiyyah &amp; the Treaties</b></td><td>The siege, the truce, the letters</td><td class="num">~30</td></tr>
-        <tr><td><b>11. The Conquest of Makkah</b></td><td>The return, and forgiveness</td><td class="num">~30</td></tr>
-        <tr><td><b>12. The Farewell &amp; Legacy</b></td><td>The Farewell Pilgrimage, and what remains</td><td class="num">~35</td></tr>
-      </tbody>
-    </table>
+    <h2>The Journey — 12 sections</h2>
+    <p class="lede">365 days, in 12 sections of about 30 days each. The spine is chronological — the Seerah in order. Gülen's book is thematic, so its chapters are woven in as reflection days inside the chronological sections, and its personal-life chapters form the capstone. Mapped to Qadhi episodes 1-104 once the transcripts arrive.</p>
+    <ol class="timeline" id="timeline">
+      <li class="tl-item" data-section="1">
+        <button class="tl-head" type="button" aria-expanded="false"><span><b>1. Before the Light</b></span><span class="days">Days 1–30</span><span class="chev">▸</span></button>
+        <div class="tl-body">
+          <p><b>What it covers:</b> Arabia, ancestry, the Year of the Elephant, the birth.</p>
+          <p><b>Gülen chapters woven in:</b> Ch 1 — The Prophet Sent as a Mercy (the awaited Prophet, the dark period).</p>
+          <span class="status first">Opening first</span>
+        </div>
+      </li>
+      <li class="tl-item" data-section="2">
+        <button class="tl-head" type="button" aria-expanded="false"><span><b>2. Childhood &amp; Youth</b></span><span class="days">Days 31–60</span><span class="chev">▸</span></button>
+        <div class="tl-body">
+          <p><b>What it covers:</b> Halima, the orphan, the merchant, the marriage to Khadija.</p>
+          <p><b>Gülen chapters woven in:</b> Ch 1 — The Prophet Sent as a Mercy (life before Prophethood).</p>
+          <span class="status locked">Opens after the section before it is complete</span>
+        </div>
+      </li>
+      <li class="tl-item" data-section="3">
+        <button class="tl-head" type="button" aria-expanded="false"><span><b>3. The First Revelation</b></span><span class="days">Days 61–90</span><span class="chev">▸</span></button>
+        <div class="tl-body">
+          <p><b>What it covers:</b> Hira, the first Muslims, the secret call.</p>
+          <p><b>Gülen chapters woven in:</b> Ch 2 — Why Prophets are Sent; Ch 3 — Characteristics of Prophets.</p>
+          <span class="status locked">Opens after the section before it is complete</span>
+        </div>
+      </li>
+      <li class="tl-item" data-section="4">
+        <button class="tl-head" type="button" aria-expanded="false"><span><b>4. The Open Call &amp; Persecution</b></span><span class="days">Days 91–120</span><span class="chev">▸</span></button>
+        <div class="tl-body">
+          <p><b>What it covers:</b> Public da'wah, the boycott, Abyssinia.</p>
+          <p><b>Gülen chapters woven in:</b> None assigned in the plan yet — woven in once the Qadhi transcripts arrive.</p>
+          <span class="status locked">Opens after the section before it is complete</span>
+        </div>
+      </li>
+      <li class="tl-item" data-section="5">
+        <button class="tl-head" type="button" aria-expanded="false"><span><b>5. The Year of Sorrow, Ta'if &amp; the Night Journey</b></span><span class="days">Days 121–150</span><span class="chev">▸</span></button>
+        <div class="tl-body">
+          <p><b>What it covers:</b> The Year of Sorrow, Ta'if, and the Night Journey.</p>
+          <p><b>Gülen chapters woven in:</b> None assigned in the plan yet — woven in once the Qadhi transcripts arrive.</p>
+          <span class="status locked">Opens after the section before it is complete</span>
+        </div>
+      </li>
+      <li class="tl-item" data-section="6">
+        <button class="tl-head" type="button" aria-expanded="false"><span><b>6. The Hijrah</b></span><span class="days">Days 151–180</span><span class="chev">▸</span></button>
+        <div class="tl-body">
+          <p><b>What it covers:</b> The pledges of Aqaba, the journey, Quba.</p>
+          <p><b>Gülen chapters woven in:</b> None assigned in the plan yet — woven in once the Qadhi transcripts arrive.</p>
+          <span class="status locked">Opens after the section before it is complete</span>
+        </div>
+      </li>
+      <li class="tl-item" data-section="7">
+        <button class="tl-head" type="button" aria-expanded="false"><span><b>7. Building Madinah</b></span><span class="days">Days 181–210</span><span class="chev">▸</span></button>
+        <div class="tl-body">
+          <p><b>What it covers:</b> Mosque, brotherhood, charter.</p>
+          <p><b>Gülen chapters woven in:</b> Ch 8 — A Universal Leader.</p>
+          <span class="status locked">Opens after the section before it is complete</span>
+        </div>
+      </li>
+      <li class="tl-item" data-section="8">
+        <button class="tl-head" type="button" aria-expanded="false"><span><b>8. Badr &amp; Uhud</b></span><span class="days">Days 211–240</span><span class="chev">▸</span></button>
+        <div class="tl-body">
+          <p><b>What it covers:</b> The battles of Badr and Uhud.</p>
+          <p><b>Gülen chapters woven in:</b> Ch 7 — The Military Dimension.</p>
+          <span class="status locked">Opens after the section before it is complete</span>
+        </div>
+      </li>
+      <li class="tl-item" data-section="9">
+        <button class="tl-head" type="button" aria-expanded="false"><span><b>9. The Trench, Hudaybiyyah &amp; the Letters</b></span><span class="days">Days 241–270</span><span class="chev">▸</span></button>
+        <div class="tl-body">
+          <p><b>What it covers:</b> The Trench, Hudaybiyyah, and the letters to rulers.</p>
+          <p><b>Gülen chapters woven in:</b> Ch 7 — The Military Dimension; Ch 8 — A Universal Leader.</p>
+          <span class="status locked">Opens after the section before it is complete</span>
+        </div>
+      </li>
+      <li class="tl-item" data-section="10">
+        <button class="tl-head" type="button" aria-expanded="false"><span><b>10. The Conquest of Makkah &amp; Hunayn</b></span><span class="days">Days 271–300</span><span class="chev">▸</span></button>
+        <div class="tl-body">
+          <p><b>What it covers:</b> The conquest of Makkah and Hunayn.</p>
+          <p><b>Gülen chapters woven in:</b> Ch 7 — The Military Dimension.</p>
+          <span class="status locked">Opens after the section before it is complete</span>
+        </div>
+      </li>
+      <li class="tl-item" data-section="11">
+        <button class="tl-head" type="button" aria-expanded="false"><span><b>11. The Farewell Pilgrimage &amp; the Last Days</b></span><span class="days">Days 301–330</span><span class="chev">▸</span></button>
+        <div class="tl-body">
+          <p><b>What it covers:</b> The Farewell Pilgrimage and the last days.</p>
+          <p><b>Gülen chapters woven in:</b> None assigned in the plan yet — woven in once the Qadhi transcripts arrive.</p>
+          <span class="status locked">Opens after the section before it is complete</span>
+        </div>
+      </li>
+      <li class="tl-item" data-section="12">
+        <button class="tl-head" type="button" aria-expanded="false"><span><b>12. The Prophet as a Person</b></span><span class="days">Days 331–365</span><span class="chev">▸</span></button>
+        <div class="tl-body">
+          <p><b>What it covers:</b> Husband and father, educator, mercy, mildness, generosity — the capstone, 35 days.</p>
+          <p><b>Gülen chapters woven in:</b> Ch 5 — Prophet Muhammad as Husband and Father; Ch 6 — Prophet Muhammad as Educator; Ch 9 — Other Dimensions of His Prophethood; Ch 10 — The Sunna and Its Place in Islamic Legislation.</p>
+          <span class="status locked">Opens after the section before it is complete</span>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="try">
+    <h2>Try a Day</h2>
+    <p class="lede">A real taste of Day 1 — the same shape every day will have: a story, a verse, a reflection, and one question.</p>
+    <div class="day-card" id="dayCard">
+      <div class="label">Day 1 · Section 1 — Before the Light</div>
+      <h3>The Year of the Elephant</h3>
+      <p>In the year the Prophet ﷺ was born, an army marched on Makkah with elephants to destroy the Ka'ba — and the army was turned back. The year itself came to be known as the Year of the Elephant, and it is the year in which the awaited Prophet was born into a dark age.</p>
+      <p class="src-note">Retold in our words, not a quotation. Sourced to Gülen, <i>The Messenger of God</i>, Ch 1 — The Prophet Sent as a Mercy.</p>
+      <div class="verse-card">
+        <span class="ar" dir="rtl">وَمَآ أَرْسَلْنَـٰكَ إِلَّا رَحْمَةً لِّلْعَـٰلَمِينَ</span>
+        <div class="en">“We have sent you ˹O Prophet˺ only as a mercy for the whole world.”</div>
+        <div class="ref">Surah Al-Anbiya 21:107 · Khattab, <i>The Clear Quran</i></div>
+      </div>
+      <p><b>Reflection:</b> What does it mean for a person to be sent as a mercy — not to one tribe or one time, but to the whole world?</p>
+      <div class="quiz" id="quiz">
+        <div class="q">According to 21:107, the Prophet ﷺ was sent as…?</div>
+        <button class="opt" type="button" data-correct="true">a mercy for the whole world</button>
+        <button class="opt" type="button" data-correct="false">a king for Arabia</button>
+        <button class="opt" type="button" data-correct="false">a warrior for Makkah</button>
+        <div class="feedback" id="feedback"></div>
+      </div>
+      <div class="done-note" id="doneNote">✓ Day 1 complete — you have begun the journey. Come back tomorrow for Day 2.</div>
     </div>
   </section>
 
   <section id="sources">
     <h2>Sources</h2>
     <p class="lede"><b>Qur'an:</b> Dr. Mustafa Khattab, <i>The Clear Quran</i> (2022) — every verse quoted exactly.</p>
-    <p class="lede"><b>Seerah:</b> Yasir Qadhi's Seerah series — episodes built from the transcripts as they arrive.</p>
-    <p class="lede"><b>Reflection:</b> Fethullah Gülen, <i>Sonsuz Nur</i> (<i>The Messenger of God</i>) — the book about the Prophet ﷺ.</p>
+    <p class="lede"><b>Seerah:</b> Yasir Qadhi's Seerah series, episodes 1–104 — episodes built from the transcripts as they arrive.</p>
+    <p class="lede"><b>Reflection:</b> Fethullah Gülen, <i>Sonsuz Nur</i> (<i>The Messenger of God</i>, trans. Ali Ünal, The Light, 2006) — the book about the Prophet ﷺ. The English table of contents has 10 chapters: 1 The Prophet Sent as a Mercy · 2 Why Prophets are Sent · 3 Characteristics of Prophets · 4 Essentials of Prophethood · 5 Prophet Muhammad as Husband and Father · 6 Prophet Muhammad as Educator · 7 The Military Dimension · 8 A Universal Leader · 9 Other Dimensions of His Prophethood · 10 The Sunna and Its Place in Islamic Legislation.</p>
+    <p class="lede">Note: the Gülen PDF supplied contains both the Turkish <i>Sonsuz Nur</i> and the English translation in one file.</p>
     <p class="lede">Stories are labelled as retellings or quotations, and every section is accuracy-checked before it goes live.</p>
   </section>
 </main>
@@ -133,5 +311,89 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 40px;color:var(--faint);fon
 <footer>
   The Messenger — a 365-day Seerah micro-learning series · ﷺ
 </footer>
+
+<script>
+(function(){
+  var KEY = 'the-messenger-progress';
+  var TOTAL = 365;
+  var CIRC = 226.19;
+  var ringFg = document.getElementById('ringFg');
+  var ringPct = document.getElementById('ringPct');
+  var bar = document.getElementById('progressBar');
+  var title = document.getElementById('progressTitle');
+  var sub = document.getElementById('progressSub');
+  var feedback = document.getElementById('feedback');
+  var doneNote = document.getElementById('doneNote');
+
+  function readDays(){
+    try{
+      var v = parseInt(window.localStorage.getItem(KEY), 10);
+      return isNaN(v) || v < 0 ? 0 : Math.min(v, TOTAL);
+    }catch(e){ return 0; }
+  }
+  function saveDays(n){
+    try{ window.localStorage.setItem(KEY, String(n)); }catch(e){}
+  }
+  function render(){
+    var days = readDays();
+    var pct = days / TOTAL * 100;
+    ringPct.textContent = (pct < 1 && days > 0 ? pct.toFixed(1) : Math.round(pct)) + '%';
+    ringFg.setAttribute('stroke-dashoffset', String(CIRC * (1 - days / TOTAL)));
+    bar.style.width = (days / TOTAL * 100) + '%';
+    title.textContent = 'Day ' + days + ' of 365';
+    if(days === 0){
+      sub.textContent = 'Your journey has not started yet. Try a day below — finishing it marks Day 1 complete.';
+    }else if(days === 1){
+      sub.textContent = 'Day 1 complete — 364 days to go. The journey has begun.';
+    }else{
+      sub.textContent = days + ' days complete — ' + (TOTAL - days) + ' days to go.';
+    }
+    if(days >= 1){ doneNote.classList.add('show'); }
+    else{ doneNote.classList.remove('show'); }
+  }
+
+  // Timeline expand/collapse
+  var heads = document.querySelectorAll('.tl-head');
+  heads.forEach(function(head){
+    head.addEventListener('click', function(){
+      var item = head.parentElement;
+      var open = item.classList.toggle('open');
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+      head.querySelector('.chev').textContent = open ? '▾' : '▸';
+    });
+  });
+
+  // Quiz
+  var opts = document.querySelectorAll('#quiz .opt');
+  opts.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(btn.getAttribute('data-correct') === 'true'){
+        btn.classList.add('correct');
+        feedback.textContent = 'Correct — “a mercy for the whole world” (21:107). Day 1 complete.';
+        feedback.className = 'feedback show good';
+        opts.forEach(function(o){ o.disabled = true; });
+        if(readDays() < 1){ saveDays(1); }
+        render();
+      }else{
+        btn.classList.add('wrong');
+        btn.disabled = true;
+        feedback.textContent = 'Not quite — look again at the verse above (21:107). Try another answer.';
+        feedback.className = 'feedback show bad';
+      }
+    });
+  });
+
+  // Reset
+  document.getElementById('resetProgress').addEventListener('click', function(){
+    saveDays(0);
+    opts.forEach(function(o){ o.disabled = false; o.classList.remove('correct','wrong'); });
+    feedback.className = 'feedback';
+    feedback.textContent = '';
+    render();
+  });
+
+  render();
+})();
+</script>
 </body>
 </html>
